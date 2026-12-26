@@ -83,16 +83,122 @@ summary:focus-visible {
   transition: width 0.08s linear;
 }
 
-/* Smart Kuberly App Install Banner */
+/* Smart Kuberly App Install Banner (Animated, Subtle, High-Trust) */
 .kuberly-app-banner {
+  position: relative;
+  overflow: hidden;
   background-color: #06172B;
-  background-image: linear-gradient(90deg, rgba(26, 115, 232, 0.14) 0%, rgba(6, 23, 43, 0) 48%, rgba(16, 185, 129, 0.12) 100%);
+  background-image: linear-gradient(90deg, rgba(26, 115, 232, 0.16) 0%, rgba(6, 23, 43, 0) 48%, rgba(16, 185, 129, 0.14) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: #FFFFFF;
+  max-height: 96px;
+  animation: bannerSlideIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease, border-color 0.22s ease;
+}
+
+.kuberly-app-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.065) 50%,
+    transparent 75%
+  );
+  transform: translateX(-100%);
+  animation: bannerSheen 7s ease-in-out 1.2s infinite;
+}
+
+.kuberly-app-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.kuberly-app-banner.is-dismissing {
+  max-height: 0;
+  opacity: 0;
+  border-bottom-color: transparent;
+  pointer-events: none;
 }
 
 .kuberly-app-banner[hidden] {
   display: none;
+}
+
+.kuberly-banner-icon {
+  animation: bannerIconFloat 3.6s ease-in-out infinite;
+}
+
+.kuberly-install-cta {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.18s ease;
+}
+
+.kuberly-install-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(26, 115, 232, 0.16) 50%,
+    transparent 100%
+  );
+  animation: ctaSweep 4.4s ease-in-out 1.8s infinite;
+}
+
+.kuberly-install-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -4px rgba(255, 255, 255, 0.32);
+}
+
+.kuberly-install-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@keyframes bannerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerSheen {
+  0%, 72% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes bannerIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes ctaSweep {
+  0%, 68% {
+    left: -100%;
+  }
+  100% {
+    left: 160%;
+  }
 }
 
 /* Frosted minimalist sticky header */
@@ -368,7 +474,11 @@ summary:focus-visible {
   .accent-underline path,
   .inya-init,
   .inya-rest,
-  .inya-apps {
+  .inya-apps,
+  .kuberly-app-banner,
+  .kuberly-app-banner::before,
+  .kuberly-banner-icon,
+  .kuberly-install-cta::after {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

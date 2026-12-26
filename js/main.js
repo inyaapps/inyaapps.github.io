@@ -389,7 +389,7 @@
       '<div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">' +
       '<div class="flex items-center gap-2.5 sm:gap-3 min-w-0">' +
       '<img src="' + rootPrefix + 'assets/kuberly/icon.webp" alt="Kuberly App Icon" width="36" height="36" ' +
-      'class="w-9 h-9 rounded-xl bg-white p-0.5 shrink-0 shadow-sm" />' +
+      'class="kuberly-banner-icon w-9 h-9 rounded-xl bg-white p-0.5 shrink-0 shadow-sm" />' +
       '<div class="min-w-0">' +
       '<div class="flex items-center gap-2">' +
       '<span class="text-sm font-bold text-white tracking-tight whitespace-nowrap">Kuberly</span>' +
@@ -407,7 +407,7 @@
       'Explore' +
       '</a>' +
       '<a id="kuberly-banner-install-btn" href="' + PLAY_BANNER_HTTPS + '" target="_blank" rel="noopener noreferrer" ' +
-      'class="focus-on-dark inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 min-h-[36px] rounded-full bg-white hover:bg-slate-100 text-[#06172B] text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">' +
+      'class="kuberly-install-cta focus-on-dark inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 min-h-[36px] rounded-full bg-white hover:bg-slate-100 text-[#06172B] text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap">' +
       '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
       '<path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.061.609-1.436zm11.24 11.24l2.755 2.755-11.24 6.422 8.485-9.177zm3.896-2.226c.77.44.77 1.904 0 2.344l-1.93 1.103-3.025-3.025 3.025-3.025 1.93 1.103zM6.364 1.769l11.24 6.422-2.755 2.755-8.485-9.177z"/>' +
       '</svg>' +
@@ -431,10 +431,17 @@
     const closeBtn = document.getElementById('kuberly-banner-close');
     if (closeBtn) {
       closeBtn.addEventListener('click', function () {
-        banner.hidden = true;
         try {
           window.sessionStorage.setItem(bannerDismissedKey, '1');
         } catch (e) { }
+        if (prefersReducedMotion) {
+          banner.hidden = true;
+          return;
+        }
+        banner.classList.add('is-dismissing');
+        window.setTimeout(function () {
+          banner.hidden = true;
+        }, 280);
       });
     }
   }
