@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About inya apps — Mobile Apps &amp; Low-Cost Website Development</title>
+  <meta name="description"
+    content="Learn about inya apps. We build and publish Android apps like Kuberly and create professional websites and mobile apps at low cost." />
+  <link rel="canonical" href="https://inyaapps.github.io/about/" />
+  <meta name="theme-color" content="#06172B" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="inya apps" />
+  <meta property="og:title" content="About inya apps — Mobile Apps &amp; Low-Cost Website Development" />
+  <meta property="og:description"
+    content="Learn about inya apps. We build and publish Android apps like Kuberly and create professional websites and mobile apps at low cost." />
+  <meta property="og:url" content="https://inyaapps.github.io/about/" />
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              navy: '#06172B',
+              hover: '#132E4F',
+              slate: '#535970',
+              tint: '#EDF1F6'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://inyaapps.github.io/about/#webpage",
+        "url": "https://inyaapps.github.io/about/",
+        "name": "About inya apps"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inyaapps.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "About inya apps", "item": "https://inyaapps.github.io/about/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-white text-[#151B26] font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header (Unified Across All Pages) -->
+  <header class="site-header sticky top-0 z-40 bg-white/95 border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <a href="../" class="inline-flex items-center min-h-[44px] py-2 shrink-0" aria-label="inya apps Home">
+          <img src="../brand_logo.svg" alt="inya apps" width="91" height="44" class="h-8 sm:h-9 w-auto" />
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="./" aria-current="page"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-semibold text-brand-navy bg-slate-100 rounded-full transition-colors">
+            About inya apps
+          </a>
+          <a href="../kuberly/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            Products
+          </a>
+          <a href="../services/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            Services
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="../contact/"
+            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-all hover:shadow-md">
+            Contact Us
+          </a>
+          <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+            aria-label="Open navigation menu"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-200 text-brand-navy hover:bg-slate-50 transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menu-icon-close" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation"
+      class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5">
+      <div class="flex flex-col space-y-1">
+        <a href="./" aria-current="page"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-semibold text-brand-navy bg-slate-100">
+          About inya apps
+        </a>
+        <a href="../kuberly/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Products
+        </a>
+        <a href="../services/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Services
+        </a>
+        <div class="pt-3">
+          <a href="../contact/"
+            class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="bg-slate-50 border-b border-slate-200 py-14 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="flex items-center gap-2 text-sm text-brand-slate">
+            <li><a href="../"
+                class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-brand-navy underline-offset-4 hover:underline">Home</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-medium text-brand-navy">About inya apps</li>
+          </ol>
+        </nav>
+
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-slate mb-3">
+          Innovation. Never. Yields. Anything.
+        </p>
+        <h1 class="text-[32px] sm:text-5xl font-bold tracking-tight text-brand-navy leading-[1.1]">
+          About inya apps
+        </h1>
+        <p class="mt-5 text-lg text-brand-slate leading-relaxed max-w-3xl">
+          inya apps develops and publishes helpful mobile applications like Kuberly, and builds clean, reliable
+          websites and Android apps for businesses and creators at low cost.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 sm:py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="reveal bento-card rounded-2xl border border-slate-200 p-8" style="--stagger: 0ms;">
+            <h2 class="text-2xl font-bold text-brand-navy">Our Own Products</h2>
+            <p class="mt-3 text-base text-brand-slate leading-relaxed">
+              We build practical everyday apps published directly on Google Play—starting with
+              <a href="../kuberly/" class="font-semibold text-brand-navy underline underline-offset-4">Kuberly</a>,
+              our free personal finance and expense tracker app.
+            </p>
+          </div>
+          <div class="reveal bento-card rounded-2xl border border-slate-200 p-8" style="--stagger: 80ms;">
+            <h2 class="text-2xl font-bold text-brand-navy">Websites &amp; Apps at Low Cost</h2>
+            <p class="mt-3 text-base text-brand-slate leading-relaxed">
+              We are ready to build custom websites and mobile apps for your business at low cost—focused on speed,
+              clean design, and practical features that help you grow.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="reveal bento-card rounded-2xl bg-slate-50 border border-slate-200 p-6" style="--stagger: 0ms;">
+            <h3 class="text-lg font-bold text-brand-navy">Clean &amp; Fast</h3>
+            <p class="mt-2 text-sm text-brand-slate leading-relaxed">
+              Modern responsive layouts that load quickly across phones, tablets, and desktops.
+            </p>
+          </div>
+          <div class="reveal bento-card rounded-2xl bg-slate-50 border border-slate-200 p-6" style="--stagger: 80ms;">
+            <h3 class="text-lg font-bold text-brand-navy">Affordable Pricing</h3>
+            <p class="mt-2 text-sm text-brand-slate leading-relaxed">
+              Honest, budget-friendly website and app development built for growing businesses.
+            </p>
+          </div>
+          <div class="reveal bento-card rounded-2xl bg-slate-50 border border-slate-200 p-6" style="--stagger: 160ms;">
+            <h3 class="text-lg font-bold text-brand-navy">Privacy First</h3>
+            <p class="mt-2 text-sm text-brand-slate leading-relaxed">
+              Minimal app permissions and transparent data-handling policies users can trust.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="reveal rounded-3xl bg-brand-navy text-white px-6 py-12 sm:px-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">Need a website or mobile app at low cost?</h2>
+            <p class="mt-2 text-slate-300 text-base">Contact inya apps and let us know what you want to build.</p>
+          </div>
+          <a href="../contact/"
+            class="focus-on-dark inline-flex items-center justify-center px-6 min-h-[48px] rounded-full bg-white text-brand-navy hover:bg-slate-100 text-base font-semibold transition-colors shrink-0">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-200">
+        <div class="md:col-span-2">
+          <a href="../" class="inline-flex items-center min-h-[44px]" aria-label="inya apps Home">
+            <img src="../brand_logo.svg" alt="inya apps" width="83" height="40" class="h-8 w-auto" />
+          </a>
+          <p class="mt-3 text-xs font-semibold tracking-wide text-brand-navy uppercase">
+            Innovation. Never. Yields. Anything.
+          </p>
+          <p class="mt-2 text-sm text-brand-slate max-w-md leading-relaxed">
+            inya apps develops and publishes Android applications like Kuberly and builds professional websites and
+            mobile apps at low cost.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Navigation</h2>
+          <ul class="mt-3 space-y-1">
+            <li><a href="./"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About inya
+                apps</a></li>
+            <li><a href="../kuberly/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Products
+                &mdash; Kuberly</a></li>
+            <li><a href="../services/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a>
+            </li>
+            <li><a href="../contact/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact
+                Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Legal</h2>
+          <ul class="mt-3 space-y-1">
+            <li><a href="../privacy.html"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Privacy
+                Policy</a></li>
+            <li><a href="../contact/#data-deletion"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Data
+                Deletion Requests</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-slate">
+        <p>&copy; 2026 inya apps. All rights reserved.</p>
+        <a href="../privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuberly AI Smart Expense Tracker, Budgets &amp; SIPs | inya apps</title>
+  <meta name="description"
+    content="Take control of your money with Kuberly by inya apps. Track daily expenses, manage income, set monthly budgets, monitor SIP investments, organize liabilities, and view financial reports on Android." />
+  <link rel="canonical" href="https://inyaapps.github.io/kuberly/" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="inya apps" />
+  <meta property="og:title" content="Kuberly Smart Money, Made Simple | inya apps" />
+  <meta property="og:description"
+    content="Free Android expense tracker by inya apps. Track daily expenses, manage bank balances, set monthly budgets, automate SIP tracking, and export PDF financial reports." />
+  <meta property="og:url" content="https://inyaapps.github.io/kuberly/" />
+  <meta property="og:image" content="https://inyaapps.github.io/assets/kuberly/banner.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/webp" href="../assets/kuberly/icon.webp" />
+
+  <!-- Inter Font (Unified Across All Pages) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="../css/kuberly.css" />
+
+  <!-- Structured Data (SoftwareApplication + BreadcrumbList matching Google Play listing) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Kuberly - Expenses Tracker",
+        "alternateName": "Kuberly – AI Smart Expense Tracker & Financial Reports",
+        "operatingSystem": "Android",
+        "applicationCategory": "FinanceApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "installUrl": "https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN",
+        "image": "https://inyaapps.github.io/assets/kuberly/icon.webp",
+        "dateModified": "2026-12-18",
+        "author": {
+          "@type": "Organization",
+          "name": "inya apps",
+          "url": "https://inyaapps.github.io/"
+        },
+        "description": "Personal finance and expense tracker app by inya apps designed to track daily expenses, manage income, set monthly budgets, monitor SIP investments, organize liabilities, and view financial reports."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "inya apps",
+            "item": "https://inyaapps.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Kuberly",
+            "item": "https://inyaapps.github.io/kuberly/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a href="#main-deck" class="skip-link">Skip to Kuberly showcase</a>
+
+  <!-- Top progress indicator -->
+  <div id="top-progress" class="top-progress" aria-hidden="true"></div>
+
+  <!-- Unified Site Header (Matches All inya apps Pages + Theme Toggle) -->
+  <header
+    class="site-header fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0B1120]/95 border-b border-slate-100 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <a href="../" class="inline-flex items-center min-h-[44px] py-1.5 px-2 rounded-lg dark:bg-white shrink-0"
+          aria-label="inya apps Home">
+          <img src="../brand_logo.svg" alt="inya apps" width="91" height="44" class="h-8 sm:h-9 w-auto" />
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="../about/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-[#535970] dark:text-slate-300 hover:text-[#06172B] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/10 rounded-full transition-colors">
+            About inya apps
+          </a>
+          <a href="./" aria-current="page"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-semibold text-[#06172B] dark:text-white bg-slate-100 dark:bg-white/15 rounded-full transition-colors">
+            Products
+          </a>
+          <a href="../services/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-[#535970] dark:text-slate-300 hover:text-[#06172B] dark:hover:text-white hover:bg-slate-50 dark:hover:bg-white/10 rounded-full transition-colors">
+            Services
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-pressed="false"
+            class="inline-flex items-center justify-center px-3.5 min-h-[40px] rounded-full border border-slate-200 dark:border-slate-700 text-xs font-semibold text-[#06172B] dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/10 transition-colors">
+            <span id="theme-toggle-label">Dark theme</span>
+          </button>
+
+          <a href="../contact/"
+            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-[#06172B] dark:bg-white hover:bg-[#132E4F] dark:hover:bg-slate-200 text-white dark:text-[#06172B] text-sm font-semibold transition-all hover:shadow-md">
+            Contact Us
+          </a>
+
+          <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+            aria-label="Open navigation menu"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-200 dark:border-slate-700 text-[#06172B] dark:text-white hover:bg-slate-50 dark:hover:bg-white/10 transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menu-icon-close" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation"
+      class="hidden md:hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-[#0B1120] px-4 pt-3 pb-5">
+      <div class="flex flex-col space-y-1">
+        <a href="../about/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-[#06172B] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/10">
+          About inya apps
+        </a>
+        <a href="./" aria-current="page"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-semibold text-[#06172B] dark:text-white bg-slate-100 dark:bg-white/15">
+          Products &mdash; Kuberly
+        </a>
+        <a href="../services/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-[#06172B] dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/10">
+          Services
+        </a>
+        <div class="pt-3">
+          <a href="../contact/"
+            class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-[#06172B] dark:bg-white text-white dark:text-[#06172B] text-base font-semibold transition-colors">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Left Vertical Tick Rail (Desktop Slide Selector) -->
+  <nav class="kb-rail" aria-label="Feature slides">
+    <button type="button" class="kb-tick" aria-label="Slide 1: Smart Money, Made Simple"
+      aria-current="true"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 2: One calm view of your money"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 3: Log or scan bills in seconds"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 4: Plan every monthly budget"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 5: Clear reports and PDF exports"><span></span></button>
+    <button type="button" class="kb-tick"
+      aria-label="Slide 6: Automate SIP and investment tracking"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 7: AI savings and liability clarity"><span></span></button>
+    <button type="button" class="kb-tick" aria-label="Slide 8: Download Kuberly on Google Play"><span></span></button>
+  </nav>
+
+  <!-- Bottom-Left Keyboard Arrow Controls -->
+  <div class="kb-key-hint" aria-label="Slide controls">
+    <button id="slide-prev" type="button" class="kb-key-btn" aria-label="Previous slide" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+    </button>
+    <button id="slide-next" type="button" class="kb-key-btn" aria-label="Next slide">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       PERSISTENT CENTER SMARTPHONE STAGE (Desktop >= 1024px)
+       Peeks from bottom on Slide 0, glides to center on Slides 1–6
+       ====================================================================== -->
+  <div id="phone-stage" class="kb-phone-stage" data-pos="peek" aria-hidden="true">
+    <div class="kb-phone-frame">
+      <div class="kb-phone-screen">
+        <!-- Status Bar & Dynamic Island -->
+        <div id="phone-status-bar" class="kb-status-bar" style="color: #FFFFFF;">
+          <span>9:41</span>
+          <div class="kb-island"></div>
+          <div class="flex items-center gap-1.5">
+            <svg width="14" height="10" viewBox="0 0 16 11" fill="currentColor">
+              <rect x="0" y="7" width="3" height="4" rx="0.8"></rect>
+              <rect x="4.5" y="4.5" width="3" height="6.5" rx="0.8"></rect>
+              <rect x="9" y="2" width="3" height="9" rx="0.8"></rect>
+              <rect x="13.5" y="0" width="2.5" height="11" rx="0.8"></rect>
+            </svg>
+            <svg width="20" height="10" viewBox="0 0 24 12" fill="none">
+              <rect x="1" y="1" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect>
+              <rect x="3" y="3" width="14" height="6" rx="1" fill="currentColor"></rect>
+              <rect x="21.5" y="4" width="1.8" height="4" rx="0.6" fill="currentColor"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Screen 0: Peeking Splash Screen -->
+        <div class="kb-screen-layer kb-screen-splash is-active">
+          <div class="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-2xl flex items-center justify-center">
+            <img src="../assets/kuberly/icon.webp" alt="" width="72" height="72"
+              class="w-full h-full rounded-xl object-contain" />
+          </div>
+          <p class="mt-4 text-lg font-bold tracking-tight text-white">Kuberly</p>
+          <p class="text-xs text-white/75 mt-1">Track Smarter. Spend Better.</p>
+        </div>
+
+        <!-- Screen 1: Overview Dashboard (Matches Kuberly Play Store UI) -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <!-- Top App Bar -->
+            <div class="flex items-center gap-2.5 mb-3">
+              <img src="../assets/kuberly/icon.webp" alt="" width="28" height="28"
+                class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700" />
+              <div>
+                <p class="text-[13px] font-bold leading-tight">Overview</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Manage banks and daily spend</p>
+              </div>
+            </div>
+
+            <!-- Dark Balance Card -->
+            <div class="rounded-2xl bg-[#111827] text-white p-3.5 shadow-sm">
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[10px] text-slate-400">My Balance</p>
+                  <p class="text-[20px] font-bold tracking-tight mt-0.5">&#8377;17,227.41</p>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  &#8593; +&#8377;17,227.41
+                </span>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-4 gap-1 text-[9px]">
+                <div>
+                  <p class="text-slate-400">Today</p>
+                  <p class="font-bold text-amber-400 mt-0.5">&#8377;115</p>
+                </div>
+                <div>
+                  <p class="text-slate-400">Yesterday</p>
+                  <p class="font-bold text-slate-200 mt-0.5">&#8377;530</p>
+                </div>
+                <div>
+                  <p class="text-slate-400">Curr. Liab</p>
+                  <p class="font-bold text-rose-400 mt-0.5">&#8377;0</p>
+                </div>
+                <div>
+                  <p class="text-slate-400">Non-Curr</p>
+                  <p class="font-bold text-violet-400 mt-0.5">&#8377;0</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SIP Shortcut Strip -->
+            <div
+              class="mt-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[11px] font-bold">SIP</span>
+                <div>
+                  <p class="text-[11px] font-bold leading-tight">SIP Investments</p>
+                  <p class="text-[9.5px] text-slate-500 dark:text-slate-400">3 Active Schedules</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-200">View &rsaquo;</span>
+            </div>
+
+            <!-- Bank Balances -->
+            <div class="mt-3 flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <p class="text-[11.5px] font-bold">Bank Balances</p>
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[9px] font-bold">3</span>
+              </div>
+              <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Manage Banks</span>
+            </div>
+
+            <div class="mt-2 space-y-2">
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-[10px] font-bold">SB</span>
+                  <div>
+                    <p class="text-[11px] font-bold leading-tight">SBI Bank</p>
+                    <p class="text-[9px] text-slate-400">Savings</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11.5px] font-bold text-emerald-600">&#8377;3,267.29</p>
+                  <p class="text-[8.5px] text-slate-400">Balance</p>
+                </div>
+              </div>
+
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-[10px] font-bold">AX</span>
+                  <div>
+                    <p class="text-[11px] font-bold leading-tight">Axis Bank</p>
+                    <p class="text-[9px] text-slate-400">Salary</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11.5px] font-bold text-emerald-600">&#8377;13,460.12</p>
+                  <p class="text-[8.5px] text-slate-400">Balance</p>
+                </div>
+              </div>
+
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 p-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-[10px] font-bold">CH</span>
+                  <div>
+                    <p class="text-[11px] font-bold leading-tight">Cash in Hand</p>
+                    <p class="text-[9px] text-slate-400">Cash</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11.5px] font-bold text-emerald-600">&#8377;500</p>
+                  <p class="text-[8.5px] text-slate-400">Balance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating CTA + Bottom Bar -->
+          <div>
+            <div class="flex justify-center mb-2">
+              <span class="px-4 py-1.5 rounded-full bg-[#111827] text-white text-[10.5px] font-semibold shadow-md">+ Log
+                Spend</span>
+            </div>
+            <div
+              class="grid grid-cols-5 text-center pt-2 border-t border-slate-200 dark:border-slate-800 text-[9px] text-slate-500">
+              <span class="font-bold text-rose-600">Expenses</span>
+              <span>Budget</span>
+              <span>Report</span>
+              <span>SIP</span>
+              <span>Settings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 2: Add Daily Expense + Bill Scanner -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-[14px] font-bold">Add Expense</p>
+              <span class="text-slate-400 text-sm">&times;</span>
+            </div>
+
+            <div
+              class="rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 text-center">
+              <p class="text-[9.5px] font-semibold tracking-wider text-slate-400 uppercase">Bill Amount *</p>
+              <p class="text-[32px] font-bold tracking-tight mt-1 text-[#0F172A] dark:text-white">&#8377;500</p>
+              <div
+                class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-center gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-[10.5px] font-semibold">Scan
+                  Bill</span>
+                <span
+                  class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 text-[10.5px] font-semibold">Upload</span>
+              </div>
+              <p class="mt-2 text-[9px] text-slate-400">Enter manually or use the scanner above</p>
+            </div>
+
+            <div class="mt-3 space-y-2.5">
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-2.5 text-[11px] font-medium">
+                Morning breakfast
+              </div>
+
+              <div>
+                <p class="text-[10px] font-semibold text-slate-500 mb-1">Payment Method *</p>
+                <div
+                  class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-2.5 flex items-center justify-between text-[11px] font-semibold">
+                  <span>HDFC Bank &middot; Savings</span>
+                  <span class="text-slate-400">&rsaquo;</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-[10px] font-semibold text-slate-500 mb-1.5">Entry Type *</p>
+                <div class="grid grid-cols-3 gap-1.5 text-[9.5px] font-semibold text-center">
+                  <span class="py-1.5 rounded-lg bg-[#111827] text-white">Daily Expense</span>
+                  <span
+                    class="py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Current</span>
+                  <span
+                    class="py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Non-Current</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-[10px] font-semibold text-slate-500 mb-1.5">Category *</p>
+                <div class="flex flex-wrap gap-1.5 text-[9.5px] font-medium">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Entertainment</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#5B3CE6] text-white font-semibold">Food &amp; Dining</span>
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Fuel</span>
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Groceries</span>
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Health</span>
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Gym</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#111827] text-white text-center py-2.5 text-[11.5px] font-semibold">
+            Save Expense
+          </div>
+        </div>
+
+        <!-- Screen 3: Monthly Budgets -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span
+                class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-[11px] font-bold">&#8377;</span>
+              <div>
+                <p class="text-[13px] font-bold leading-tight">Monthly Budgets</p>
+                <p class="text-[10px] text-slate-500 dark:text-slate-400">Set budgets for December 2026</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-[#111827] text-white p-3.5">
+              <p class="text-[9.5px] text-slate-400">Month: December 2026</p>
+              <div class="mt-2 flex items-baseline justify-between">
+                <div>
+                  <p class="text-[9px] text-slate-400">Bank Balance</p>
+                  <p class="text-[16px] font-bold">&#8377;2,49,95,000</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[9px] text-slate-400">Total Budget</p>
+                  <p class="text-[14px] font-bold text-amber-400">&#8377;35,000</p>
+                </div>
+              </div>
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10px]">
+                <div>
+                  <p class="text-slate-400 text-[9px]">Total Spent</p>
+                  <p class="font-bold text-rose-400">&#8377;5,000</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-slate-400 text-[9px]">Remaining Balance</p>
+                  <p class="font-bold text-emerald-400">&#8377;30,000</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-2.5 rounded-xl bg-[#111827] text-white text-center py-2 text-[11px] font-semibold">
+              + Add Budget
+            </div>
+
+            <p class="mt-3.5 text-[11px] font-bold">Category Budgets</p>
+
+            <div class="mt-2 space-y-2.5">
+              <div class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold">Entertainment</span>
+                  <span class="text-slate-500 text-[10px]">Spent: &#8377;0</span>
+                </div>
+                <div
+                  class="mt-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-semibold">
+                  &#8377;25,000
+                </div>
+                <div class="mt-2 h-1.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full w-[4%] bg-emerald-500 rounded-full"></div>
+                </div>
+                <div class="mt-1.5 flex justify-between text-[9px]">
+                  <span class="font-semibold text-emerald-600">Balance: &#8377;25,000 left</span>
+                  <span class="text-slate-400">0% used</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold">Groceries</span>
+                  <span class="text-slate-500 text-[10px]">Spent: &#8377;5,000</span>
+                </div>
+                <div
+                  class="mt-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-semibold">
+                  &#8377;10,000
+                </div>
+                <div class="mt-2 h-1.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full w-1/2 bg-amber-500 rounded-full"></div>
+                </div>
+                <div class="mt-1.5 flex justify-between text-[9px]">
+                  <span class="font-semibold text-emerald-600">Balance: &#8377;5,000 left</span>
+                  <span class="text-slate-400">50% used</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-5 text-center pt-2 border-t border-slate-200 dark:border-slate-800 text-[9px] text-slate-500">
+            <span>Expenses</span>
+            <span class="font-bold text-[#5B3CE6]">Budget</span>
+            <span>Report</span>
+            <span>SIP</span>
+            <span>Settings</span>
+          </div>
+        </div>
+
+        <!-- Screen 4: Detailed Financial Report + 6-Month Chart -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <img src="../assets/kuberly/icon.webp" alt="" width="26" height="26" class="w-6 h-6 rounded-lg" />
+              <div>
+                <p class="text-[13px] font-bold leading-tight">Financial Report</p>
+                <p class="text-[9.5px] text-slate-500 dark:text-slate-400">Spent by category &amp; savings advisory</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-[#475569] text-white p-2.5 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold">View Detailed Report</p>
+                <p class="text-[9px] text-slate-200">Export a PDF for your selected period</p>
+              </div>
+              <span class="text-sm font-bold">&rarr;</span>
+            </div>
+
+            <div class="mt-2.5 flex gap-1.5 text-[9px] font-semibold overflow-hidden">
+              <span class="px-2.5 py-1 rounded-full bg-[#4F46E5] text-white">Today</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Yesterday</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Past
+                week</span>
+              <span
+                class="px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Month</span>
+            </div>
+
+            <!-- High Spend Alert -->
+            <div
+              class="mt-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-2.5">
+              <div class="flex items-center justify-between">
+                <p class="text-[9.5px] font-semibold text-rose-700 dark:text-rose-300">High Spend Area (Current Month)
+                </p>
+                <span class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[8px] font-bold">29.8%</span>
+              </div>
+              <p class="text-[13px] font-bold mt-0.5 text-slate-900 dark:text-white">Bills: &#8377;7,065</p>
+              <p class="text-[9px] text-slate-500 dark:text-slate-400">Monthly total: 2 transaction(s) recorded</p>
+            </div>
+
+            <!-- Total Outflow Dark Card -->
+            <div class="mt-2.5 rounded-xl bg-[#0F172A] text-white p-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[8.5px] uppercase tracking-wider text-indigo-300">Total Outflow (Today)</p>
+                  <p class="text-[18px] font-bold mt-0.5">&#8377;115</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[9px] font-semibold">2
+                  Entries</span>
+              </div>
+              <div class="mt-2 pt-2 border-t border-white/10 grid grid-cols-3 gap-1 text-[8.5px]">
+                <div>
+                  <p class="text-slate-400">PEAK EXPENSE</p>
+                  <p class="font-bold text-rose-400 mt-0.5">&#8377;65</p>
+                </div>
+                <div>
+                  <p class="text-slate-400">BANK RESERVES</p>
+                  <p class="font-bold text-emerald-400 mt-0.5">&#8377;17,227</p>
+                </div>
+                <div>
+                  <p class="text-slate-400">TOP SPEND</p>
+                  <p class="font-bold text-amber-400 mt-0.5">Bills</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6-Month Category Trends Mini Chart -->
+            <div
+              class="mt-2.5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+              <p class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Category Trends (Last 6 Months)
+              </p>
+              <div
+                class="mt-3 h-20 flex items-end justify-between px-2 gap-3 border-b border-slate-200 dark:border-slate-700 pb-1">
+                <div class="w-5 h-6 rounded-t bg-slate-200 dark:bg-slate-700"></div>
+                <div class="w-5 h-9 rounded-t bg-slate-200 dark:bg-slate-700"></div>
+                <div class="w-5 h-7 rounded-t bg-slate-200 dark:bg-slate-700"></div>
+                <div class="w-5 h-11 rounded-t bg-slate-200 dark:bg-slate-700"></div>
+                <div class="w-6 flex flex-col rounded-t overflow-hidden">
+                  <div class="h-3 bg-indigo-500"></div>
+                  <div class="h-10 bg-rose-500"></div>
+                </div>
+                <div class="w-6 flex flex-col rounded-t overflow-hidden">
+                  <div class="h-3 bg-emerald-500"></div>
+                  <div class="h-3 bg-indigo-500"></div>
+                  <div class="h-3 bg-amber-400"></div>
+                  <div class="h-8 bg-rose-500"></div>
+                </div>
+              </div>
+              <div class="mt-1 flex justify-between px-2 text-[8px] text-slate-400">
+                <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-5 text-center pt-2 border-t border-slate-200 dark:border-slate-800 text-[9px] text-slate-500">
+            <span>Expenses</span>
+            <span>Budget</span>
+            <span class="font-bold text-[#5B3CE6]">Report</span>
+            <span>SIP</span>
+            <span>Settings</span>
+          </div>
+        </div>
+
+        <!-- Screen 5: Automated SIP Investments -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <img src="../assets/kuberly/icon.webp" alt="" width="26" height="26" class="w-6 h-6 rounded-lg" />
+              <div>
+                <p class="text-[13px] font-bold leading-tight">Automated Investments</p>
+                <p class="text-[9.5px] text-slate-500 dark:text-slate-400">Recurring SIPs from bank</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <!-- SIP Card 1 -->
+              <div class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[12px] font-bold">LIC</p>
+                    <p class="text-[9px] text-emerald-600 font-semibold">Monthly &middot; Day 7</p>
+                  </div>
+                  <span class="w-9 h-5 rounded-full bg-[#111827] flex items-center justify-end px-0.5">
+                    <span class="w-4 h-4 rounded-full bg-white"></span>
+                  </span>
+                </div>
+                <div
+                  class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                  <div>
+                    <p class="text-[8px] uppercase text-slate-400">Monthly Deduction</p>
+                    <p class="text-[13px] font-bold text-emerald-600">&#8377;897</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[8px] uppercase text-slate-400">Bank Account</p>
+                    <p class="text-[10.5px] font-semibold">SBI Bank</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SIP Card 2 -->
+              <div class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[12px] font-bold">Recurring Deposit</p>
+                    <p class="text-[9px] text-emerald-600 font-semibold">Monthly &middot; Day 3</p>
+                  </div>
+                  <span class="w-9 h-5 rounded-full bg-[#111827] flex items-center justify-end px-0.5">
+                    <span class="w-4 h-4 rounded-full bg-white"></span>
+                  </span>
+                </div>
+                <div
+                  class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                  <div>
+                    <p class="text-[8px] uppercase text-slate-400">Monthly Deduction</p>
+                    <p class="text-[13px] font-bold text-emerald-600">&#8377;2,000</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[8px] uppercase text-slate-400">Bank Account</p>
+                    <p class="text-[10.5px] font-semibold">Axis Bank</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SIP Card 3 -->
+              <div class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[12px] font-bold">Aura Gold</p>
+                    <p class="text-[9px] text-emerald-600 font-semibold">Daily &middot; 06:00 AM</p>
+                  </div>
+                  <span class="w-9 h-5 rounded-full bg-[#111827] flex items-center justify-end px-0.5">
+                    <span class="w-4 h-4 rounded-full bg-white"></span>
+                  </span>
+                </div>
+                <div
+                  class="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                  <div>
+                    <p class="text-[8px] uppercase text-slate-400">Daily Deduction</p>
+                    <p class="text-[13px] font-bold text-emerald-600">&#8377;50</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-[8px] uppercase text-slate-400">Bank Account</p>
+                    <p class="text-[10.5px] font-semibold">Axis Bank</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-end mb-2">
+              <span class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold shadow-md">+ Add
+                SIP</span>
+            </div>
+            <div
+              class="grid grid-cols-5 text-center pt-2 border-t border-slate-200 dark:border-slate-800 text-[9px] text-slate-500">
+              <span>Expenses</span>
+              <span>Budget</span>
+              <span>Report</span>
+              <span class="font-bold text-emerald-600">SIP</span>
+              <span>Settings</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Screen 6: AI Savings Advisory & Financial Liabilities -->
+        <div class="kb-screen-layer justify-between">
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <img src="../assets/kuberly/icon.webp" alt="" width="26" height="26" class="w-6 h-6 rounded-lg" />
+              <div>
+                <p class="text-[13px] font-bold leading-tight">Insights &amp; Liabilities</p>
+                <p class="text-[9.5px] text-slate-500 dark:text-slate-400">AI advisory &amp; obligations</p>
+              </div>
+            </div>
+
+            <!-- Authentic Dark-Green AI Savings Advisory Card from Kuberly -->
+            <div class="rounded-2xl bg-[#044723] text-white p-3.5 shadow-sm">
+              <p class="text-[12.5px] font-bold">AI Next Month Savings Advisory</p>
+              <p class="text-[9.5px] text-emerald-200 mt-0.5">AI-optimized target budget reductions</p>
+
+              <div class="mt-3 pt-2.5 border-t border-white/15">
+                <p class="text-[8.5px] uppercase tracking-wider text-emerald-300 font-semibold">Recommended Targets</p>
+                <div class="mt-1.5 flex items-center justify-between text-[10.5px]">
+                  <span>&bull; Reduce Food &amp; Dining by 15%</span>
+                  <span class="font-bold text-emerald-300">+&#8377;750</span>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-xl bg-black/25 p-2.5 flex items-center justify-between">
+                <div>
+                  <p class="text-[8px] uppercase text-emerald-200">Target Next Budget</p>
+                  <p class="text-[13px] font-bold">&#8377;4,250</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[8px] uppercase text-emerald-200">Savings Goal</p>
+                  <p class="text-[13px] font-bold text-emerald-300">+&#8377;750</p>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-lg bg-emerald-600 text-center py-2 text-[10.5px] font-bold">
+                View Full Savings Advisory
+              </div>
+            </div>
+
+            <!-- Liabilities Summary -->
+            <p class="mt-4 text-[11px] font-bold">Financial Liabilities</p>
+            <div class="mt-2 space-y-2">
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-bold">Current Liabilities</p>
+                  <p class="text-[9px] text-slate-400">Short-term bills &amp; dues</p>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950 text-rose-600 text-[10.5px] font-bold">Tracked</span>
+              </div>
+
+              <div
+                class="rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-bold">Non-Current Liabilities</p>
+                  <p class="text-[9px] text-slate-400">Long-term EMIs &amp; obligations</p>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 text-[10.5px] font-bold">Organized</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-5 text-center pt-2 border-t border-slate-200 dark:border-slate-800 text-[9px] text-slate-500">
+            <span>Expenses</span>
+            <span>Budget</span>
+            <span class="font-bold text-[#5B3CE6]">Report</span>
+            <span>SIP</span>
+            <span>Settings</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       KUBERLY FEATURE SHOWCASE SLIDES
+       ====================================================================== -->
+  <main id="main-deck" class="kb-deck">
+
+    <!-- SLIDE 0: HERO -->
+    <section class="kb-slide kb-slide-hero is-active" aria-label="Kuberly Smart Money, Made Simple">
+      <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+        <div class="kb-anim mb-5" style="--d: 0ms;">
+          <img src="../assets/kuberly/icon.webp" alt="Kuberly App Icon" width="64" height="64"
+            class="w-16 h-16 rounded-2xl bg-white p-0.5 border border-slate-200 shadow-md" />
+        </div>
+
+        <h1 class="kb-hero-title kb-anim" style="--d: 100ms;">
+          Smart Money,<br />Made Simple
+        </h1>
+
+        <p class="kb-sub kb-anim mt-5 max-w-xl" style="--d: 280ms;">
+          <span class="kb-free-wrap">
+            Free on Android
+            <svg viewBox="0 0 140 7" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M1 5.4C24 2.8 76 -0.6 139 1.9" fill="none" stroke="var(--accent-line)" stroke-width="2.2"
+                stroke-linecap="round"></path>
+            </svg>
+          </span>
+          &nbsp;&ndash; track daily expenses, monthly budgets, SIPs &amp; AI reports with Kuberly
+        </p>
+
+        <div class="kb-anim mt-7" style="--d: 400ms;">
+          <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+            target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+            </svg>
+            <span class="flex flex-col text-left leading-tight">
+              <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+              <span class="text-[16px] font-semibold tracking-tight">Google Play</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Mobile Hero Preview (visible < 1024px) -->
+        <div class="kb-mobile-phone mt-10">
+          <img src="../assets/kuberly/screen-1.webp" alt="Kuberly Overview Dashboard screenshot" width="720"
+            height="1280" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: OVERVIEW DASHBOARD -->
+    <section class="kb-slide" aria-label="One calm view of your money">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 border border-slate-200 shadow-sm mb-5"
+            style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">One calm view <br />of your money</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            See all your bank balances, everyday spending, and active SIPs in one organized Kuberly dashboard
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-6.webp" alt="Kuberly Overview & Bank Balances" width="720" height="1280"
+            loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">All accounts in one view</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Monitor savings accounts, salary accounts, and cash in hand together alongside your daily spending totals.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Your data, your control</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Built with privacy in mind. Listed on Google Play Data Safety with no personal data collected or shared
+              with third parties.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 360ms;">
+            <h3 class="kb-callout-title">Key features</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="kb-pill">Daily expenses</span>
+              <span class="kb-pill">Monthly budgets</span>
+              <span class="kb-pill">SIP tracker</span>
+              <span class="kb-pill">PDF reports</span>
+              <span class="kb-pill">Bill scanner</span>
+              <span class="kb-pill">Liabilities</span>
+              <span class="kb-pill">AI savings advisory</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LOG & SCAN DAILY EXPENSES -->
+    <section class="kb-slide" aria-label="Log or scan bills in seconds">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 border border-slate-200 shadow-sm mb-5"
+            style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">Log or scan <br />bills fast</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            Enter daily expenses manually or snap a receipt and sort every transaction by category in seconds
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-4.webp" alt="Kuberly Add Daily Expense and Bill Scanner" width="720"
+            height="1280" loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">Scan or upload bills</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Capture receipts with the built-in scanner, upload an image, or enter amounts directly with a clean
+              keypad.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Income &amp; spending categories</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Record income alongside expenses and tag transactions across Food, Groceries, Fuel, Health, Entertainment,
+              and more.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MONTHLY BUDGETS -->
+    <section class="kb-slide" aria-label="Plan every monthly budget">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 border border-slate-200 shadow-sm mb-5"
+            style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">Plan every <br />monthly budget</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            Set clear monthly category limits and monitor your remaining headroom before overspending
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-3.webp" alt="Kuberly Monthly Budgets screen" width="720" height="1280"
+            loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">Category spending limits</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Allocate clear monthly budgets for Entertainment, Groceries, Dining, and bills without spreadsheets.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Live remaining balance</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              See total spent, percentage used, and remaining headroom at a glance before overspending happens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: REPORTS & PDF EXPORTS -->
+    <section class="kb-slide" aria-label="Clear reports and PDF exports">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 border border-slate-200 shadow-sm mb-5"
+            style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">Clear reports &amp; <br />PDF exports</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            Explore category-wise spending trends, monthly summaries, and exportable PDF statements
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-8.webp" alt="Kuberly Financial Report and Category Trends" width="720"
+            height="1280" loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">Export PDF reports</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Download structured financial reports for today, past week, or any selected month whenever you need
+              records.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Spot high-spend areas</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Automatically highlight which categories take up the largest share of your monthly outflow and 6-month
+              trends.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: TRACK SIPs & INVESTMENTS -->
+    <section class="kb-slide" aria-label="Track SIPs and automated investments">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 shadow-md mb-5" style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">Track SIPs &amp; <br />investments</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            Keep automated mutual funds, RDs, and gold schedules separate from everyday expenses
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-7.webp" alt="Kuberly Automated SIP Investments screen" width="720"
+            height="1280" loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">Automated schedules</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Track monthly or daily recurring deductions—from mutual funds and LIC to RDs and gold—linked to each bank
+              account.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Clean separation</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Keep investment records organized alongside your personal finances without distorting daily expense
+              averages.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: AI SAVINGS ADVISORY & LIABILITIES -->
+    <section class="kb-slide" aria-label="AI savings advisory and liabilities">
+      <div class="kb-feature-grid">
+        <div class="kb-col-left">
+          <img src="../assets/kuberly/icon.webp" alt="" width="44" height="44"
+            class="kb-anim w-11 h-11 rounded-xl bg-white p-0.5 shadow-md mb-5" style="--d: 0ms;" />
+          <h2 class="kb-slide-title kb-anim" style="--d: 80ms;">AI savings <br />&amp; liabilities</h2>
+          <p class="kb-sub kb-anim mt-5 max-w-xs" style="--d: 220ms;">
+            Review next-month savings targets and organize current and non-current financial obligations
+          </p>
+          <div class="kb-anim mt-7" style="--d: 340ms;">
+            <a class="kb-play-btn" href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN"
+              target="_blank" rel="noopener noreferrer" aria-label="Get Kuberly on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+              </svg>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-[10px] uppercase tracking-wider opacity-80">Get it on</span>
+                <span class="text-[15px] font-semibold">Google Play</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kb-col-center-spacer" aria-hidden="true"></div>
+
+        <div class="kb-mobile-phone">
+          <img src="../assets/kuberly/screen-2.webp" alt="Kuberly AI Next Month Savings Advisory" width="720"
+            height="1280" loading="lazy" />
+        </div>
+
+        <div class="kb-col-right">
+          <div class="kb-anim" style="--d: 140ms;">
+            <h3 class="kb-callout-title">AI savings advisory</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Get clear next-month budget reduction recommendations based on your actual category spending habits.
+            </p>
+          </div>
+          <div class="kb-anim" style="--d: 260ms;">
+            <h3 class="kb-callout-title">Manage financial liabilities</h3>
+            <p class="mt-2 text-[15px] leading-relaxed" style="color: var(--ink-soft);">
+              Record current and non-current liabilities separately so you always have a complete view of your financial
+              obligations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CLOSING CTA & REPLAY -->
+    <section class="kb-slide" aria-label="Download Kuberly on Google Play">
+      <div class="max-w-2xl mx-auto flex flex-col items-center text-center">
+        <img src="../assets/kuberly/icon.webp" alt="Kuberly App Icon" width="80" height="80"
+          class="kb-anim w-20 h-20 rounded-2xl bg-white p-1 border border-slate-200 shadow-lg mb-6" style="--d: 0ms;" />
+
+        <h2 class="kb-slide-title kb-anim" style="--d: 100ms;">
+          Track Smarter.<br />Spend Better.
+        </h2>
+
+        <p class="kb-sub kb-anim mt-5 max-w-lg" style="--d: 220ms;">
+          Kuberly &ndash; AI Smart Expense Tracker &amp; Financial Reports. Free to use on Android. Developed by inya
+          apps.
+        </p>
+
+        <div class="kb-anim mt-8 flex flex-wrap items-center justify-center gap-4" style="--d: 320ms;">
+          <a class="kb-play-btn kb-play-btn-lg"
+            href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN" target="_blank"
+            rel="noopener noreferrer" aria-label="Download Kuberly on Google Play">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.46-1.08V2.894c0-.42.177-.802.46-1.08zm11.275 11.275l2.742 2.742-11.27 6.365 8.528-9.107zm3.884-2.194l2.275 1.285c.93.525.93 1.855 0 2.38l-2.275 1.285-3.04-3.04 3.04-1.91zM6.357 1.804l11.27 6.365-2.742 2.742-8.528-9.107z" />
+            </svg>
+            <span class="flex flex-col text-left leading-tight">
+              <span class="text-[11px] uppercase tracking-wider opacity-80">Get it on</span>
+              <span class="text-[18px] font-semibold">Google Play</span>
+            </span>
+          </a>
+
+          <button id="replay-btn" type="button"
+            class="inline-flex items-center gap-2 min-h-[54px] px-5 rounded-xl border border-current/25 text-sm font-semibold hover:opacity-80 transition-opacity"
+            style="border-color: var(--tick); color: var(--ink);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Replay
+          </button>
+        </div>
+
+        <footer class="kb-anim mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+          style="--d: 420ms; color: var(--ink-muted);">
+          <a href="../" class="inline-flex items-center min-h-[44px] hover:underline" style="color: var(--ink);">inya
+            apps</a>
+          <a href="../privacy.html" class="inline-flex items-center min-h-[44px] hover:underline"
+            style="color: var(--ink);">Privacy Policy</a>
+          <a href="../contact/" class="inline-flex items-center min-h-[44px] hover:underline"
+            style="color: var(--ink);">App Support</a>
+          <span>&copy; 2026 inya apps</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../js/main.js" defer></script>
+  <script src="../js/kuberly.js" defer></script>
+</body>
+
+</html>
