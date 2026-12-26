@@ -135,7 +135,7 @@
     }
   }
 
-  /* 5. Contact Form Validation & Mailto / Formspree Handling */
+  /* 5. Contact Form Validation & Google Sheets / Formspree / Mailto Submission */
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     const feedback = document.getElementById('contact-feedback');
@@ -143,6 +143,9 @@
     const emailInput = document.getElementById('contact-email');
     const topicInput = document.getElementById('contact-topic');
     const messageInput = document.getElementById('contact-message');
+    const honeypotInput = contactForm.querySelector('input[name="_gotcha"]');
+    const submitBtn = document.getElementById('contact-submit-btn') || contactForm.querySelector('button[type="submit"]');
+    const submitLabel = document.getElementById('contact-submit-label');
 
     function showFeedback(text, isError) {
       if (!feedback) return;
@@ -159,7 +162,18 @@
       }
     }
 
+    function setSubmitting(isSending) {
+      if (submitBtn) submitBtn.disabled = isSending;
+      if (submitLabel) submitLabel.textContent = isSending ? 'Sending...' : 'Send Message';
+    }
+
     contactForm.addEventListener('submit', function (event) {
+      // Silently ignore spam bot submissions that fill the hidden honeypot
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        event.preventDefault();
+        return;
+      }
+
       const name = nameInput ? nameInput.value.trim() : '';
       const email = emailInput ? emailInput.value.trim() : '';
       const topic = topicInput ? topicInput.value.trim() : 'General Enquiry';
@@ -187,11 +201,45 @@
         return;
       }
 
+      // 1) Google Sheets via Google Apps Script Web App URL (data-sheet-url)
+      const sheetUrl = (contactForm.getAttribute('data-sheet-url') || '').trim();
+      if (sheetUrl && sheetUrl.indexOf('https://script.google.com/macros/s/') === 0) {
+        event.preventDefault();
+        setSubmitting(true);
+
+        const payload = new URLSearchParams();
+        payload.append('timestamp', new Date().toISOString());
+        payload.append('name', name);
+        payload.append('email', email);
+        payload.append('topic', topic);
+        payload.append('message', message);
+        payload.append('source', window.location.href);
+
+        fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        })
+          .then(function () {
+            contactForm.reset();
+            showFeedback('Thank you! Your message has been sent and saved. We will reply shortly.', false);
+          })
+          .catch(function () {
+            showFeedback('Could not send right now. Please check your internet connection and try again.', true);
+          })
+          .finally(function () {
+            setSubmitting(false);
+          });
+        return;
+      }
+
+      // 2) Optional Formspree fallback
       const action = (contactForm.getAttribute('action') || '').trim();
       if (action && action.indexOf('https://formspree.io/f/') === 0 && action.indexOf('REPLACE') === -1) {
         return;
       }
 
+      // 3) Optional Mailto fallback
       event.preventDefault();
       const recipient = (contactForm.getAttribute('data-mailto') || '').trim();
       if (recipient) {
@@ -203,7 +251,7 @@
         showFeedback('Opening your email client to send your message to inya apps.', false);
       } else {
         showFeedback(
-          'Message validated. Connect your Formspree endpoint or email in contact/index.html to receive live enquiries.',
+          'Message validated. Paste your Google Apps Script Web App URL into data-sheet-url in contact/index.html to save enquiries directly to Google Sheets.',
           false
         );
       }
@@ -292,7 +340,7 @@
       fallbackUrl.indexOf('utm_source=') !== -1
         ? fallbackUrl
         : fallbackUrl + (fallbackUrl.indexOf('?') !== -1 ? '&' : '?') +
-          'utm_source=inyaapps_web&utm_medium=' + encodeURIComponent(medium || 'web_cta');
+        'utm_source=inyaapps_web&utm_medium=' + encodeURIComponent(medium || 'web_cta');
     const encodedFallback = encodeURIComponent(fallbackWithUtm);
     return (
       'intent://' + KUBERLY_DEEP_PATH +
@@ -339,40 +387,40 @@
     banner.setAttribute('aria-label', 'Install Kuberly Android App');
     banner.innerHTML =
       '<div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">' +
-        '<div class="flex items-center gap-2.5 sm:gap-3 min-w-0">' +
-          '<img src="' + rootPrefix + 'assets/kuberly/icon.webp" alt="Kuberly App Icon" width="36" height="36" ' +
-            'class="w-9 h-9 rounded-xl bg-white p-0.5 shrink-0 shadow-sm" />' +
-          '<div class="min-w-0">' +
-            '<div class="flex items-center gap-2">' +
-              '<span class="text-sm font-bold text-white tracking-tight whitespace-nowrap">Kuberly</span>' +
-              '<span class="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300 shrink-0">Free App</span>' +
-            '</div>' +
-            '<p class="text-[11px] sm:text-xs text-slate-300 truncate">' +
-              '<span class="sm:hidden">Free on Google Play</span>' +
-              '<span class="hidden sm:inline">AI Smart Expense Tracker, Monthly Budgets, SIPs &amp; PDF Reports on Android</span>' +
-            '</p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
-          '<a href="' + rootPrefix + 'kuberly/" ' +
-            'class="focus-on-dark hidden md:inline-flex items-center justify-center px-3.5 min-h-[36px] rounded-full border border-white/20 text-white hover:bg-white/10 text-xs font-semibold transition-colors whitespace-nowrap">' +
-            'Explore' +
-          '</a>' +
-          '<a id="kuberly-banner-install-btn" href="' + PLAY_BANNER_HTTPS + '" target="_blank" rel="noopener noreferrer" ' +
-            'class="focus-on-dark inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 min-h-[36px] rounded-full bg-white hover:bg-slate-100 text-[#06172B] text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">' +
-            '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
-              '<path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.061.609-1.436zm11.24 11.24l2.755 2.755-11.24 6.422 8.485-9.177zm3.896-2.226c.77.44.77 1.904 0 2.344l-1.93 1.103-3.025-3.025 3.025-3.025 1.93 1.103zM6.364 1.769l11.24 6.422-2.755 2.755-8.485-9.177z"/>' +
-            '</svg>' +
-            '<span>Install Now</span>' +
-          '</a>' +
-          '<button id="kuberly-banner-close" type="button" aria-label="Dismiss Kuberly install banner" ' +
-            'class="focus-on-dark inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0">' +
-            '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<line x1="18" y1="6" x2="6" y2="18"></line>' +
-              '<line x1="6" y1="6" x2="18" y2="18"></line>' +
-            '</svg>' +
-          '</button>' +
-        '</div>' +
+      '<div class="flex items-center gap-2.5 sm:gap-3 min-w-0">' +
+      '<img src="' + rootPrefix + 'assets/kuberly/icon.webp" alt="Kuberly App Icon" width="36" height="36" ' +
+      'class="w-9 h-9 rounded-xl bg-white p-0.5 shrink-0 shadow-sm" />' +
+      '<div class="min-w-0">' +
+      '<div class="flex items-center gap-2">' +
+      '<span class="text-sm font-bold text-white tracking-tight whitespace-nowrap">Kuberly</span>' +
+      '<span class="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300 shrink-0">Free App</span>' +
+      '</div>' +
+      '<p class="text-[11px] sm:text-xs text-slate-300 truncate">' +
+      '<span class="sm:hidden">Free on Google Play</span>' +
+      '<span class="hidden sm:inline">AI Smart Expense Tracker, Monthly Budgets, SIPs &amp; PDF Reports on Android</span>' +
+      '</p>' +
+      '</div>' +
+      '</div>' +
+      '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
+      '<a href="' + rootPrefix + 'kuberly/" ' +
+      'class="focus-on-dark hidden md:inline-flex items-center justify-center px-3.5 min-h-[36px] rounded-full border border-white/20 text-white hover:bg-white/10 text-xs font-semibold transition-colors whitespace-nowrap">' +
+      'Explore' +
+      '</a>' +
+      '<a id="kuberly-banner-install-btn" href="' + PLAY_BANNER_HTTPS + '" target="_blank" rel="noopener noreferrer" ' +
+      'class="focus-on-dark inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 min-h-[36px] rounded-full bg-white hover:bg-slate-100 text-[#06172B] text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">' +
+      '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.061.609-1.436zm11.24 11.24l2.755 2.755-11.24 6.422 8.485-9.177zm3.896-2.226c.77.44.77 1.904 0 2.344l-1.93 1.103-3.025-3.025 3.025-3.025 1.93 1.103zM6.364 1.769l11.24 6.422-2.755 2.755-8.485-9.177z"/>' +
+      '</svg>' +
+      '<span>Install Now</span>' +
+      '</a>' +
+      '<button id="kuberly-banner-close" type="button" aria-label="Dismiss Kuberly install banner" ' +
+      'class="focus-on-dark inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0">' +
+      '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+      '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+      '</svg>' +
+      '</button>' +
+      '</div>' +
       '</div>';
 
     siteHeader.parentNode.insertBefore(banner, siteHeader);
@@ -386,7 +434,7 @@
         banner.hidden = true;
         try {
           window.sessionStorage.setItem(bannerDismissedKey, '1');
-        } catch (e) {}
+        } catch (e) { }
       });
     }
   }
