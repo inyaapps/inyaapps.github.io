@@ -8,7 +8,7 @@
   <meta name="description"
     content="Privacy Policy for inya apps mobile applications and related digital services, covering data collection, analytics, advertising, permissions, and deletion requests." />
   <link rel="canonical" href="https://inyaapps.github.io/privacy.html" />
-  <meta name="theme-color" content="#06172B" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="inya apps" />
@@ -37,7 +37,9 @@
               navy: '#06172B',
               hover: '#132E4F',
               slate: '#535970',
-              tint: '#EDF1F6'
+              blue: '#1A73E8',
+              tint: '#F1F5F9',
+              surface: '#F8F9FA'
             }
           }
         }
@@ -81,11 +83,11 @@
   </script>
 </head>
 
-<body class="bg-white text-[#151B26] font-sans antialiased">
+<body class="bg-white text-[#111827] font-sans antialiased">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header (Unified Across All Pages) -->
-  <header class="site-header sticky top-0 z-40 bg-white/95 border-b border-slate-100">
+  <header class="site-header sticky top-0 z-40 bg-white/90 border-b border-slate-200/75">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[72px]">
         <a href="./" class="inline-flex items-center min-h-[44px] py-2 shrink-0" aria-label="inya apps Home">
@@ -94,23 +96,28 @@
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
           <a href="./about/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             About inya apps
           </a>
           <a href="./kuberly/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Products
           </a>
           <a href="./services/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Services
+          </a>
+          <a href="./blog/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
+            Blog
           </a>
         </nav>
 
         <div class="flex items-center gap-2">
           <a href="./contact/"
-            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-all hover:shadow-md">
-            Contact Us
+            class="group hidden sm:inline-flex items-center justify-center gap-1.5 px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-all hover:shadow-md">
+            <span>Contact Us</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
           <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
             aria-label="Open navigation menu"
@@ -146,6 +153,10 @@
           class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
           Services
         </a>
+        <a href="./blog/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Blog
+        </a>
         <div class="pt-3">
           <a href="./contact/"
             class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">
@@ -158,7 +169,7 @@
 
   <main id="main-content">
     <!-- Legal Header -->
-    <section class="bg-slate-50 border-b border-slate-200 py-14 sm:py-16">
+    <section class="hero-canvas border-b border-slate-200/70 py-14 sm:py-16">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" class="mb-4">
           <ol class="flex items-center gap-2 text-sm text-brand-slate">
@@ -171,21 +182,22 @@
         </nav>
 
         <p
-          class="inline-flex items-center px-3 py-1 rounded-md bg-brand-tint text-brand-navy text-xs font-semibold uppercase tracking-wider">
+          class="hero-stagger inline-flex items-center px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-brand-blue text-xs font-bold uppercase tracking-[0.12em]" style="--delay: 0ms;">
           Legal
         </p>
-        <h1 class="mt-4 text-[32px] sm:text-4xl font-bold tracking-tight text-brand-navy leading-[1.15]">
+        <h1 class="hero-stagger mt-4 text-[32px] sm:text-5xl font-extrabold tracking-[-0.03em] text-brand-navy leading-[1.1]" style="--delay: 50ms;">
           Privacy Policy
         </h1>
-        <p class="mt-3 text-sm font-medium text-brand-slate">
+        <p class="hero-stagger mt-3 text-sm font-medium text-brand-slate" style="--delay: 100ms;">
           Last Updated: September 9, 2026
         </p>
       </div>
     </section>
 
     <!-- Policy Content -->
-    <article class="bg-white py-12 sm:py-16">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-base leading-relaxed text-[#151B26]">
+    <article class="bg-[#F8FAFC] py-12 sm:py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.06)] space-y-10 text-base leading-relaxed text-[#111827]">
         <!-- Intro -->
         <div class="space-y-4 pb-8 border-b border-slate-200">
           <p>
@@ -379,6 +391,7 @@
             Updated&rdquo; date on this page.
           </p>
         </section>
+        </div>
       </div>
     </article>
   </main>
@@ -410,6 +423,9 @@
                 &mdash; Kuberly</a></li>
             <li><a href="./services/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a>
+            </li>
+            <li><a href="./blog/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a>
             </li>
             <li><a href="./contact/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact

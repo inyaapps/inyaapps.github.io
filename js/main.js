@@ -10,15 +10,23 @@
 (function () {
   'use strict';
 
-  /* 1. Sticky Header Scroll Elevation */
+  /* 1. Sticky Header Scroll Elevation + Subtle Reading Progress Bar */
   const siteHeader = document.querySelector('.site-header');
-  if (siteHeader) {
-    const syncHeader = function () {
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progressBar);
+
+  function syncScrollUI() {
+    if (siteHeader) {
       siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
-    syncHeader();
-    window.addEventListener('scroll', syncHeader, { passive: true });
+    }
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+    progressBar.style.width = pct + '%';
   }
+  syncScrollUI();
+  window.addEventListener('scroll', syncScrollUI, { passive: true });
 
   /* 2. Accessible Mobile Menu Drawer */
   const menuBtn = document.getElementById('mobile-menu-button');
@@ -86,6 +94,14 @@
           tabButtons[nextIdx].focus();
           activateTab(tabButtons[nextIdx].getAttribute('data-service-tab'));
         }
+      });
+    });
+
+    // Smart UX: clicking a hero quick-card jumps to #services and opens its matching tab
+    document.querySelectorAll('[data-jump-tab]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        const targetTab = link.getAttribute('data-jump-tab');
+        if (targetTab) activateTab(targetTab);
       });
     });
   }
@@ -228,6 +244,150 @@
 
       runTaglineSequence();
       taglineEl.addEventListener('click', runTaglineSequence);
+    }
+  }
+
+  /* 7. Blog Category Filter (Progressive Enhancement — All Articles Stay in HTML for SEO) */
+  const blogFilterButtons = Array.from(document.querySelectorAll('[data-blog-filter]'));
+  const blogCards = Array.from(document.querySelectorAll('[data-blog-category]'));
+
+  if (blogFilterButtons.length > 0 && blogCards.length > 0) {
+    blogFilterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const selected = btn.getAttribute('data-blog-filter') || 'all';
+        blogFilterButtons.forEach(function (b) {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('bg-brand-navy', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-brand-navy', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-brand-slate', !active);
+          b.classList.toggle('border-slate-200', !active);
+        });
+
+        blogCards.forEach(function (card) {
+          const cat = card.getAttribute('data-blog-category') || '';
+          const match = selected === 'all' || cat === selected;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  }
+
+  /* 8. Smart Kuberly App Install Banner & Android Deep Links (Open App -> Play Store Fallback) */
+  const KUBERLY_PKG = 'com.inyaapps.kuberly';
+  const KUBERLY_DEEP_PATH = 'inyaapps.github.io/kuberly/';
+  const PLAY_HTTPS_BASE = 'https://play.google.com/store/apps/details?id=' + KUBERLY_PKG + '&hl=en_IN';
+  const PLAY_BANNER_HTTPS = PLAY_HTTPS_BASE + '&utm_source=inyaapps_web&utm_medium=install_banner';
+  const isAndroid = /Android/i.test(navigator.userAgent || '');
+
+  /**
+   * Builds an Android Chrome Intent URI that:
+   * 1. Opens the installed Kuberly app directly (when com.inyaapps.kuberly is installed & handles the deep link)
+   * 2. Automatically falls back to the Google Play Store listing if the app is not installed.
+   */
+  function buildAndroidDeepLink(fallbackUrl, medium) {
+    const fallbackWithUtm =
+      fallbackUrl.indexOf('utm_source=') !== -1
+        ? fallbackUrl
+        : fallbackUrl + (fallbackUrl.indexOf('?') !== -1 ? '&' : '?') +
+          'utm_source=inyaapps_web&utm_medium=' + encodeURIComponent(medium || 'web_cta');
+    const encodedFallback = encodeURIComponent(fallbackWithUtm);
+    return (
+      'intent://' + KUBERLY_DEEP_PATH +
+      '#Intent;scheme=https;action=android.intent.action.VIEW;' +
+      'category=android.intent.category.BROWSABLE;' +
+      'package=' + KUBERLY_PKG + ';' +
+      'S.browser_fallback_url=' + encodedFallback + ';end'
+    );
+  }
+
+  // Upgrade all Play Store links on Android devices to open Kuberly directly or fall back to Play Store
+  function bindDeepLink(anchor, medium) {
+    if (!anchor) return;
+    const httpsHref = anchor.getAttribute('href') || PLAY_BANNER_HTTPS;
+    const intentUrl = buildAndroidDeepLink(httpsHref, medium);
+    anchor.setAttribute('data-deep-link', intentUrl);
+    if (isAndroid) {
+      anchor.setAttribute('href', intentUrl);
+      anchor.removeAttribute('target');
+    }
+  }
+
+  document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=' + KUBERLY_PKG + '"]').forEach(function (link) {
+    bindDeepLink(link, 'page_cta');
+  });
+
+  // Render dismissible Smart App Install Banner above the sticky header
+  const bannerDismissedKey = 'inya_kuberly_banner_dismissed';
+  let isDismissed = false;
+  try {
+    isDismissed = window.sessionStorage.getItem(bannerDismissedKey) === '1';
+  } catch (e) {
+    isDismissed = false;
+  }
+
+  if (!isDismissed && siteHeader) {
+    const mainScript = document.querySelector('script[src*="js/main.js"]');
+    const scriptSrc = mainScript ? mainScript.getAttribute('src') : './js/main.js';
+    const rootPrefix = scriptSrc.replace(/js\/main\.js.*$/, '');
+
+    const banner = document.createElement('aside');
+    banner.id = 'kuberly-install-banner';
+    banner.className = 'kuberly-app-banner';
+    banner.setAttribute('aria-label', 'Install Kuberly Android App');
+    banner.innerHTML =
+      '<div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">' +
+        '<div class="flex items-center gap-2.5 sm:gap-3 min-w-0">' +
+          '<img src="' + rootPrefix + 'assets/kuberly/icon.webp" alt="Kuberly App Icon" width="36" height="36" ' +
+            'class="w-9 h-9 rounded-xl bg-white p-0.5 shrink-0 shadow-sm" />' +
+          '<div class="min-w-0">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="text-sm font-bold text-white tracking-tight whitespace-nowrap">Kuberly</span>' +
+              '<span class="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300 shrink-0">Free App</span>' +
+            '</div>' +
+            '<p class="text-[11px] sm:text-xs text-slate-300 truncate">' +
+              '<span class="sm:hidden">Free on Google Play</span>' +
+              '<span class="hidden sm:inline">AI Smart Expense Tracker, Monthly Budgets, SIPs &amp; PDF Reports on Android</span>' +
+            '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
+          '<a href="' + rootPrefix + 'kuberly/" ' +
+            'class="focus-on-dark hidden md:inline-flex items-center justify-center px-3.5 min-h-[36px] rounded-full border border-white/20 text-white hover:bg-white/10 text-xs font-semibold transition-colors whitespace-nowrap">' +
+            'Explore' +
+          '</a>' +
+          '<a id="kuberly-banner-install-btn" href="' + PLAY_BANNER_HTTPS + '" target="_blank" rel="noopener noreferrer" ' +
+            'class="focus-on-dark inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 min-h-[36px] rounded-full bg-white hover:bg-slate-100 text-[#06172B] text-xs sm:text-sm font-bold shadow-sm transition-colors whitespace-nowrap">' +
+            '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+              '<path d="M3.609 1.814L13.792 12 3.61 22.186a1.97 1.97 0 0 1-.61-1.436V3.25c0-.558.234-1.061.609-1.436zm11.24 11.24l2.755 2.755-11.24 6.422 8.485-9.177zm3.896-2.226c.77.44.77 1.904 0 2.344l-1.93 1.103-3.025-3.025 3.025-3.025 1.93 1.103zM6.364 1.769l11.24 6.422-2.755 2.755-8.485-9.177z"/>' +
+            '</svg>' +
+            '<span>Install Now</span>' +
+          '</a>' +
+          '<button id="kuberly-banner-close" type="button" aria-label="Dismiss Kuberly install banner" ' +
+            'class="focus-on-dark inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0">' +
+            '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+              '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+
+    siteHeader.parentNode.insertBefore(banner, siteHeader);
+
+    const installBtn = document.getElementById('kuberly-banner-install-btn');
+    bindDeepLink(installBtn, 'install_banner');
+
+    const closeBtn = document.getElementById('kuberly-banner-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function () {
+        banner.hidden = true;
+        try {
+          window.sessionStorage.setItem(bannerDismissedKey, '1');
+        } catch (e) {}
+      });
     }
   }
 })();

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   inya apps — Shared Styles & Minimalistic Micro-Animations
-   Clean white canvas, crisp neutrals, brand navy (#06172B) & slate (#535970)
-   with restrained Google/Freshworks-inspired signal blue (#1A73E8) micro-accents.
+   inya apps — High-Clarity Architectural Design System
+   Clean white canvas, crisp elevation, subtle architectural grid,
+   brand navy (#06172B), slate (#535970), and restrained signal blue (#1A73E8).
    ========================================================================== */
 
 :root {
@@ -11,9 +11,9 @@
   --brand-blue: #1A73E8;
   --brand-tint: #F1F5F9;
   --surface-canvas: #FFFFFF;
-  --surface-subtle: #F8F9FA;
-  --border-hairline: #E5E7EB;
-  --text-primary: #111827;
+  --surface-subtle: #F8FAFC;
+  --border-hairline: #E2E8F0;
+  --text-primary: #0F172A;
 }
 
 html {
@@ -70,20 +70,76 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-/* Subtle sticky header border elevation on scroll */
+/* Subtle top reading progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--brand-blue);
+  z-index: 60;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Smart Kuberly App Install Banner */
+.kuberly-app-banner {
+  background-color: #06172B;
+  background-image: linear-gradient(90deg, rgba(26, 115, 232, 0.14) 0%, rgba(6, 23, 43, 0) 48%, rgba(16, 185, 129, 0.12) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.kuberly-app-banner[hidden] {
+  display: none;
+}
+
+/* Frosted minimalist sticky header */
 .site-header {
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 4px 20px rgba(6, 23, 43, 0.06);
+  box-shadow: 0 4px 24px -4px rgba(6, 23, 43, 0.07);
+  border-color: rgba(226, 232, 240, 0.95);
+}
+
+/* Faint architectural grid behind hero sections (high-trust technical craft) */
+.hero-canvas {
+  position: relative;
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(6, 23, 43, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 23, 43, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 70% at 50% 35%, transparent 35%, #FFFFFF 95%);
+}
+
+.hero-canvas > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Refined dark CTA surface with understated architectural depth (zero purple) */
+.cta-surface {
+  background-color: #06172B;
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 62%);
 }
 
 /* ==========================================================================
-   Minimalistic Animations (Hero Stagger, Underline Draw, Bento Lift, Tabs)
+   Minimalistic Animations & Interactive Micro-States
    ========================================================================== */
 
-/* Hero staggered entrance (fast LCP-safe fade-up) */
 .hero-stagger {
   animation: heroRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--delay, 0ms);
@@ -94,14 +150,13 @@ summary:focus-visible {
     opacity: 0;
     transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Subtle animated underline accent (Freshworks / editorial touch) */
+/* Animated editorial underline accent */
 .accent-underline {
   position: relative;
   display: inline-block;
@@ -130,75 +185,62 @@ summary:focus-visible {
   }
 }
 
-/* Gentle pulse dot for live availability badge */
-.live-dot {
-  position: relative;
-  display: inline-flex;
-  width: 8px;
-  height: 8px;
-}
-
-.live-dot::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 999px;
-  background-color: rgba(16, 185, 129, 0.28);
-  animation: softPulse 2.4s ease-out infinite;
-}
-
-.live-dot::after {
-  content: '';
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background-color: #10B981;
-}
-
-@keyframes softPulse {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.9;
-  }
-
-  70% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-
-/* Clean Google/Zoho Bento Card tactile hover */
+/* Crisp elevated card with precision hover feedback */
 .bento-card {
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.26s ease;
+  box-shadow: 0 1px 2px rgba(6, 23, 43, 0.04), 0 4px 16px -4px rgba(6, 23, 43, 0.03);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
 }
 
 .bento-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(6, 23, 43, 0.07);
+  box-shadow: 0 12px 28px -8px rgba(6, 23, 43, 0.10), 0 2px 6px rgba(6, 23, 43, 0.04);
   border-color: #CBD5E1;
 }
 
-/* Interactive Freshdesk-style Service Tab Pills */
+/* Interactive Segmented Service Tabs */
 .service-tab {
-  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-tab[aria-selected="false"]:hover {
+  background-color: #F1F5F9;
+  color: var(--brand-navy);
 }
 
 .service-tab[aria-selected="true"] {
   background-color: var(--brand-navy);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(6, 23, 43, 0.14);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px -2px rgba(6, 23, 43, 0.22);
+}
+
+.service-tab[aria-selected="true"]:hover {
+  background-color: var(--brand-navy-hover);
+  color: #FFFFFF !important;
+}
+
+/* Blog Category Filter Pills */
+[data-blog-filter][aria-pressed="false"]:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+  color: var(--brand-navy);
+}
+
+[data-blog-filter][aria-pressed="true"] {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #FFFFFF !important;
+}
+
+[data-blog-filter][aria-pressed="true"]:hover {
+  background-color: var(--brand-navy-hover);
+  border-color: var(--brand-navy-hover);
+  color: #FFFFFF !important;
 }
 
 .service-panel {
-  animation: panelFade 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: panelFade 0.34s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes panelFade {
@@ -206,36 +248,28 @@ summary:focus-visible {
     opacity: 0;
     transform: translateY(8px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* Gentle floating mockup accent (subtle 4px drift) */
+/* Subtle floating preview drift */
 .float-gentle {
   animation: gentleDrift 5.5s ease-in-out infinite;
 }
 
 @keyframes gentleDrift {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-5px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 /* Scroll-triggered staggered reveal */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms);
 }
 
 .reveal.is-visible {
@@ -243,11 +277,23 @@ summary:focus-visible {
   transform: translateY(0);
 }
 
+/* Clean form input polish */
+.ui-field {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ui-field:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.12);
+}
+
 /* ==========================================================================
-   inya apps Acronym Reveal ("inya apps" -> "INYA" -> "Innovation. Never. Yields. Anything.")
+   inya apps Acronym Reveal ("Inya Apps" -> "INYA" -> "Innovation. Never. Yields. Anything.")
    ========================================================================== */
 .inya-reveal-pill {
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(6, 23, 43, 0.05);
 }
 
 .inya-word {
@@ -271,7 +317,7 @@ summary:focus-visible {
   font-weight: 500;
   color: var(--brand-slate);
   transition: max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--wd, 0ms),
-    opacity 0.4s ease var(--wd, 0ms);
+              opacity 0.4s ease var(--wd, 0ms);
 }
 
 .inya-apps {
@@ -283,10 +329,9 @@ summary:focus-visible {
   font-weight: 600;
   color: var(--brand-navy);
   transition: max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.32s ease;
+              opacity 0.32s ease;
 }
 
-/* Phase 2: Isolate "I N Y A" */
 .inya-reveal-pill[data-phase="acronym"] .inya-apps,
 .inya-reveal-pill[data-phase="expanded"] .inya-apps {
   max-width: 0;
@@ -299,7 +344,6 @@ summary:focus-visible {
   margin: 0 2px;
 }
 
-/* Phase 3: Expand I -> Innovation.  N -> Never.  Y -> Yields.  A -> Anything. */
 .inya-reveal-pill[data-phase="expanded"] .inya-init {
   text-transform: uppercase;
   color: var(--brand-blue);
@@ -321,7 +365,6 @@ summary:focus-visible {
   .reveal,
   .service-panel,
   .float-gentle,
-  .live-dot::before,
   .accent-underline path,
   .inya-init,
   .inya-rest,

@@ -8,7 +8,7 @@
   <meta name="description"
     content="Contact inya apps to build a website or mobile app at low cost, ask about Kuberly, or submit an account or data deletion request." />
   <link rel="canonical" href="https://inyaapps.github.io/contact/" />
-  <meta name="theme-color" content="#06172B" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="inya apps" />
@@ -35,7 +35,9 @@
               navy: '#06172B',
               hover: '#132E4F',
               slate: '#535970',
-              tint: '#EDF1F6'
+              blue: '#1A73E8',
+              tint: '#F1F5F9',
+              surface: '#F8F9FA'
             }
           }
         }
@@ -66,11 +68,11 @@
   </script>
 </head>
 
-<body class="bg-white text-[#151B26] font-sans antialiased">
+<body class="bg-white text-[#111827] font-sans antialiased">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header (Unified Across All Pages) -->
-  <header class="site-header sticky top-0 z-40 bg-white/95 border-b border-slate-100">
+  <header class="site-header sticky top-0 z-40 bg-white/90 border-b border-slate-200/75">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[72px]">
         <a href="../" class="inline-flex items-center min-h-[44px] py-2 shrink-0" aria-label="inya apps Home">
@@ -79,23 +81,28 @@
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
           <a href="../about/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             About inya apps
           </a>
           <a href="../kuberly/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Products
           </a>
           <a href="../services/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Services
+          </a>
+          <a href="../blog/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
+            Blog
           </a>
         </nav>
 
         <div class="flex items-center gap-2">
           <a href="./" aria-current="page"
-            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-all hover:shadow-md">
-            Contact Us
+            class="group hidden sm:inline-flex items-center justify-center gap-1.5 px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-all hover:shadow-md">
+            <span>Contact Us</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
           <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
             aria-label="Open navigation menu"
@@ -131,6 +138,10 @@
           class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
           Services
         </a>
+        <a href="../blog/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Blog
+        </a>
         <div class="pt-3">
           <a href="./" aria-current="page"
             class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy text-white text-base font-semibold">
@@ -142,7 +153,7 @@
   </header>
 
   <main id="main-content">
-    <section class="bg-slate-50 border-b border-slate-200 py-14 sm:py-20">
+    <section class="hero-canvas border-b border-slate-200/70 py-14 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" class="mb-4">
           <ol class="flex items-center gap-2 text-sm text-brand-slate">
@@ -154,24 +165,24 @@
           </ol>
         </nav>
 
-        <h1 class="text-[32px] sm:text-5xl font-bold tracking-tight text-brand-navy leading-[1.1]">
+        <h1 class="hero-stagger text-[32px] sm:text-5xl font-extrabold tracking-[-0.03em] text-brand-navy leading-[1.08]" style="--delay: 0ms;">
           Contact inya apps
         </h1>
-        <p class="mt-5 text-lg text-brand-slate leading-relaxed max-w-3xl">
+        <p class="hero-stagger mt-5 text-lg text-brand-slate leading-relaxed max-w-3xl" style="--delay: 70ms;">
           Looking to build a website or mobile app at low cost, or need support with Kuberly? Send us a message below.
         </p>
       </div>
     </section>
 
-    <section class="bg-white py-16 sm:py-20">
+    <section class="bg-[#F8FAFC] py-16 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div class="lg:col-span-7">
             <!-- Replace action with your Formspree URL (https://formspree.io/f/YOUR_ID) or set data-mailto to your email -->
             <form id="contact-form" method="POST" action="" data-mailto="" novalidate
-              class="reveal rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6" style="--stagger: 0ms;">
-              <div>
-                <h2 class="text-2xl font-bold text-brand-navy">Send an enquiry</h2>
+              class="reveal rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 space-y-6 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.07)]" style="--stagger: 0ms;">
+              <div class="pb-4 border-b border-slate-100">
+                <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">Send an enquiry</h2>
                 <p class="mt-1 text-sm text-brand-slate">Tell us about your website, app idea, or support request.</p>
               </div>
 
@@ -180,7 +191,7 @@
                   Full name *
                 </label>
                 <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Your name"
-                  class="w-full min-h-[48px] px-4 rounded-lg border border-slate-300 bg-white text-base text-brand-navy placeholder-slate-400" />
+                  class="ui-field w-full min-h-[48px] px-4 rounded-xl border border-slate-300/90 bg-[#F8FAFC]/60 focus:bg-white text-base text-brand-navy placeholder-slate-400" />
               </div>
 
               <div>
@@ -189,7 +200,7 @@
                 </label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" required
                   placeholder="you@example.com"
-                  class="w-full min-h-[48px] px-4 rounded-lg border border-slate-300 bg-white text-base text-brand-navy placeholder-slate-400" />
+                  class="ui-field w-full min-h-[48px] px-4 rounded-xl border border-slate-300/90 bg-[#F8FAFC]/60 focus:bg-white text-base text-brand-navy placeholder-slate-400" />
               </div>
 
               <div>
@@ -197,7 +208,7 @@
                   What do you need?
                 </label>
                 <select id="contact-topic" name="topic"
-                  class="w-full min-h-[48px] px-4 rounded-lg border border-slate-300 bg-white text-base text-brand-navy">
+                  class="ui-field w-full min-h-[48px] px-4 rounded-xl border border-slate-300/90 bg-[#F8FAFC]/60 focus:bg-white text-base text-brand-navy">
                   <option value="Website Development (Low Cost)">Website Development (Low Cost)</option>
                   <option value="Mobile App Development (Low Cost)">Mobile App Development (Low Cost)</option>
                   <option value="Digital Marketing (Low Cost)">Digital Marketing (Low Cost)</option>
@@ -213,41 +224,52 @@
                 </label>
                 <textarea id="contact-message" name="message" rows="5" required
                   placeholder="Share your project idea, timeline, or question..."
-                  class="w-full p-4 rounded-lg border border-slate-300 bg-white text-base text-brand-navy placeholder-slate-400"></textarea>
+                  class="ui-field w-full p-4 rounded-xl border border-slate-300/90 bg-[#F8FAFC]/60 focus:bg-white text-base text-brand-navy placeholder-slate-400"></textarea>
               </div>
 
               <button type="submit"
-                class="w-full sm:w-auto inline-flex items-center justify-center px-8 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">
-                Send Message
+                class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 min-h-[50px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold shadow-sm transition-all hover:shadow-md">
+                <span>Send Message</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
               </button>
 
-              <p id="contact-feedback" class="hidden text-sm font-medium px-4 py-3 rounded-lg border" role="status"
+              <p id="contact-feedback" class="hidden text-sm font-medium px-4 py-3 rounded-xl border" role="status"
                 aria-live="polite"></p>
             </form>
           </div>
 
           <aside class="lg:col-span-5 space-y-6">
-            <div class="reveal bento-card rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8"
+            <div class="reveal bento-card rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8"
               style="--stagger: 80ms;">
-              <h2 class="text-xl font-bold text-brand-navy">Ready to Build</h2>
+              <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center mb-4" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold tracking-tight text-brand-navy">Ready to Build</h2>
               <p class="mt-3 text-base text-brand-slate leading-relaxed">
                 We build fast websites and Android apps at low cost for startups, shops, and small businesses. Share
                 what you need and we will reply with a simple plan.
               </p>
-              <div class="mt-5 pt-5 border-t border-slate-200 space-y-2 text-sm">
+              <div class="mt-5 pt-5 border-t border-slate-100 space-y-2 text-sm">
                 <p class="font-semibold text-brand-navy">Publisher: inya apps</p>
                 <p class="text-brand-slate">
                   Featured App:
-                  <a href="../kuberly/" class="font-semibold text-brand-navy underline underline-offset-4">Kuberly on
+                  <a href="../kuberly/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4 transition-colors">Kuberly on
                     Android</a>
                 </p>
               </div>
             </div>
 
             <div id="data-deletion"
-              class="scroll-mt-24 reveal bento-card rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+              class="scroll-mt-24 reveal bento-card rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8"
               style="--stagger: 160ms;">
-              <h2 class="text-xl font-bold text-brand-navy">Account &amp; Data Deletion</h2>
+              <div class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-brand-navy flex items-center justify-center mb-4" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold tracking-tight text-brand-navy">Account &amp; Data Deletion</h2>
               <p class="mt-3 text-base text-brand-slate leading-relaxed">
                 For any inya apps application that supports user accounts, select
                 <strong class="text-brand-navy">Account &amp; Data Deletion Request</strong> and include the app name
@@ -255,7 +277,7 @@
               </p>
               <p class="mt-4">
                 <a href="../privacy.html#account-deletion"
-                  class="inline-flex items-center min-h-[44px] text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-hover">
+                  class="inline-flex items-center min-h-[44px] text-sm font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4 transition-colors">
                   View Privacy Policy Section 8 &rarr;
                 </a>
               </p>
@@ -292,6 +314,9 @@
                 &mdash; Kuberly</a></li>
             <li><a href="../services/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a>
+            </li>
+            <li><a href="../blog/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a>
             </li>
             <li><a href="./"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact

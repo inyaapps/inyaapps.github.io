@@ -8,6 +8,7 @@
   <meta name="description"
     content="inya apps creates fast, modern websites, Android apps, and digital marketing at low cost—and builds everyday products like Kuberly on Google Play." />
   <link rel="canonical" href="https://inyaapps.github.io/" />
+  <link rel="alternate" href="android-app://com.inyaapps.kuberly/https/inyaapps.github.io/kuberly/" />
   <meta name="theme-color" content="#FFFFFF" />
 
   <!-- Open Graph & Social Metadata -->
@@ -83,8 +84,8 @@
 <body class="bg-white text-[#111827] font-sans antialiased">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Minimal Sticky Header (Clean Google/Freshworks Pill Rhythm) -->
-  <header class="site-header sticky top-0 z-40 bg-white/95 border-b border-slate-100">
+  <!-- Minimal Sticky Header -->
+  <header class="site-header sticky top-0 z-40 bg-white/90 border-b border-slate-200/75">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[72px]">
         <!-- Brand Logo (Unmodified brand_logo.svg) -->
@@ -95,24 +96,29 @@
         <!-- Desktop Navigation -->
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
           <a href="./about/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             About inya apps
           </a>
           <a href="#products"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Products
           </a>
           <a href="./services/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Services
+          </a>
+          <a href="./blog/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
+            Blog
           </a>
         </nav>
 
         <!-- Primary CTA + Mobile Toggle -->
         <div class="flex items-center gap-2">
           <a href="./contact/"
-            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-all hover:shadow-md">
-            Contact Us
+            class="group hidden sm:inline-flex items-center justify-center gap-1.5 px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-all hover:shadow-md">
+            <span>Contact Us</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
 
           <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
@@ -150,6 +156,10 @@
           class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
           Services
         </a>
+        <a href="./blog/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Blog
+        </a>
         <div class="pt-3">
           <a href="./contact/"
             class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">
@@ -162,15 +172,15 @@
 
   <main id="main-content">
     <!-- ====================================================================
-         1. CENTERED MINIMAL HERO (Clean Breathing Room + Staggered Motion)
+         1. ARCHITECTURAL HERO (High Clarity + Instant Scannability)
          ==================================================================== -->
-    <section class="bg-white py-12 sm:py-20 lg:py-24">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section class="hero-canvas py-14 sm:py-20 lg:py-24 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <!-- Official Brand Acronym Reveal: inya apps -> INYA -> Innovation. Never. Yields. Anything. -->
         <div class="hero-stagger flex justify-center" style="--delay: 0ms;">
           <button type="button" id="inya-tagline-reveal" data-phase="brand"
             aria-label="inya apps — Innovation. Never. Yields. Anything." title="Click to replay tagline reveal"
-            class="inya-reveal-pill inline-flex items-center justify-center px-4 min-h-[44px] rounded-full bg-brand-surface border border-slate-200 hover:border-slate-300 text-xs sm:text-sm tracking-tight transition-colors cursor-pointer">
+            class="inya-reveal-pill inline-flex items-center justify-center px-4 min-h-[44px] rounded-full bg-white border border-slate-200/90 hover:border-slate-300 text-xs sm:text-sm tracking-tight transition-colors cursor-pointer">
             <span class="inya-word" style="--wd: 0ms;"><span class="inya-init">I</span><span
                 class="inya-rest">nnovation.&nbsp;</span></span><span class="inya-word" style="--wd: 260ms;"><span
                 class="inya-init">n</span><span class="inya-rest">ever.&nbsp;</span></span><span class="inya-word"
@@ -183,7 +193,7 @@
 
         <!-- Crisp Editorial Headline -->
         <h1
-          class="hero-stagger mt-6 text-[36px] sm:text-[52px] lg:text-[64px] font-bold tracking-[-0.03em] text-brand-navy leading-[1.08] max-w-4xl mx-auto"
+          class="hero-stagger mt-7 text-[36px] sm:text-[54px] lg:text-[64px] font-extrabold tracking-[-0.035em] text-brand-navy leading-[1.06] max-w-4xl mx-auto"
           style="--delay: 50ms;">
           Simple websites &amp; mobile apps, built
           <span class="accent-underline text-brand-navy">
@@ -203,39 +213,44 @@
         </p>
 
         <!-- Clean Pill Actions -->
-        <div class="hero-stagger mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+        <div class="hero-stagger mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto"
           style="--delay: 150ms;">
           <a href="./contact/"
-            class="inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-all hover:shadow-lg w-full sm:w-auto">
+            class="group inline-flex items-center justify-center gap-2 px-7 min-h-[50px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold shadow-sm transition-all hover:shadow-lg w-full sm:w-auto">
             <span>Start Your Project</span>
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
           <a href="./kuberly/"
-            class="inline-flex items-center justify-center gap-2.5 px-7 min-h-[48px] rounded-full border border-slate-200 bg-white hover:bg-brand-surface text-brand-navy text-base font-semibold transition-all w-full sm:w-auto">
+            class="inline-flex items-center justify-center gap-2.5 px-7 min-h-[50px] rounded-full border border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50 text-brand-navy text-base font-semibold shadow-sm transition-all w-full sm:w-auto">
             <img src="./assets/kuberly/icon.webp" alt="" width="22" height="22" class="w-5 h-5 rounded-md" />
             <span>Explore Kuberly</span>
           </a>
         </div>
 
-        <!-- Minimal 3-Tile Bento Preview Strip Below Hero -->
-        <div class="hero-stagger mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 text-left"
+        <!-- Elevated 4-Tile Quick-Navigation Cards (Smart Tab Jump + Clear Affordance) -->
+        <div class="hero-stagger mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 text-left"
           style="--delay: 200ms;">
-          <a href="#services"
-            class="bento-card group rounded-2xl border border-slate-200 bg-brand-surface p-6 flex flex-col justify-between">
+          <a href="#services" data-jump-tab="websites"
+            class="bento-card group rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between">
             <div>
-              <div
-                class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-blue flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <span aria-hidden="true"
+                  class="text-slate-400 group-hover:text-brand-navy group-hover:translate-x-1 transition-all text-base">&rarr;</span>
               </div>
-              <p class="mt-4 text-base font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">
+              <p class="mt-5 text-base font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                 Websites at Low Cost
               </p>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
@@ -244,18 +259,22 @@
             </div>
           </a>
 
-          <a href="#services"
-            class="bento-card group rounded-2xl border border-slate-200 bg-brand-surface p-6 flex flex-col justify-between">
+          <a href="#services" data-jump-tab="apps"
+            class="bento-card group rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between">
             <div>
-              <div
-                class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="6" y="2" width="12" height="20" rx="2"></rect>
-                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
-                </svg>
+              <div class="flex items-center justify-between">
+                <div
+                  class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </div>
+                <span aria-hidden="true"
+                  class="text-slate-400 group-hover:text-brand-navy group-hover:translate-x-1 transition-all text-base">&rarr;</span>
               </div>
-              <p class="mt-4 text-base font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">
+              <p class="mt-5 text-base font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                 Android Apps at Low Cost
               </p>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
@@ -264,18 +283,42 @@
             </div>
           </a>
 
-          <a href="./kuberly/"
-            class="bento-card group rounded-2xl border border-slate-200 bg-brand-surface p-6 flex flex-col justify-between">
+          <a href="#services" data-jump-tab="marketing"
+            class="bento-card group rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between">
-                <img src="./assets/kuberly/icon.webp" alt="Kuberly App Icon" width="40" height="40"
-                  class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-0.5" />
-                <span
-                  class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-brand-navy">
+                <div
+                  class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                </div>
+                <span aria-hidden="true"
+                  class="text-slate-400 group-hover:text-brand-navy group-hover:translate-x-1 transition-all text-base">&rarr;</span>
+              </div>
+              <p class="mt-5 text-base font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
+                Digital Marketing
+              </p>
+              <p class="mt-2 text-sm text-brand-slate leading-relaxed">
+                Focused SEO, social media campaigns &amp; Play Store optimization at low cost.
+              </p>
+            </div>
+          </a>
+
+          <a href="./kuberly/"
+            class="bento-card group rounded-2xl border border-slate-200/90 bg-white p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <img src="./assets/kuberly/icon.webp" alt="Kuberly App Icon" width="44" height="44"
+                  class="w-11 h-11 rounded-xl bg-white border border-slate-200 p-0.5 shadow-sm" />
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-xs font-semibold text-brand-navy">
                   Our App
                 </span>
               </div>
-              <p class="mt-4 text-base font-semibold text-brand-navy group-hover:text-brand-blue transition-colors">
+              <p class="mt-5 text-base font-bold text-brand-navy group-hover:text-brand-blue transition-colors">
                 Kuberly &mdash; Expense Tracker &rarr;
               </p>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
@@ -288,15 +331,15 @@
     </section>
 
     <!-- ====================================================================
-         2. INTERACTIVE SERVICES SHOWCASE (Freshdesk × Google Workspace Tabs)
+         2. INTERACTIVE SERVICES SHOWCASE (Icon-Guided Segmented Control)
          ==================================================================== -->
     <section id="services" aria-labelledby="services-heading"
-      class="scroll-mt-20 bg-brand-surface border-y border-slate-200/80 py-16 sm:py-24">
+      class="scroll-mt-20 bg-[#F8FAFC] border-b border-slate-200/70 py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mx-auto text-center reveal">
-          <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Services</p>
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">Services</p>
           <h2 id="services-heading"
-            class="mt-2 text-[28px] sm:text-[36px] font-bold tracking-tight text-brand-navy leading-[1.15]">
+            class="mt-2.5 text-[28px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-brand-navy leading-[1.12]">
             Ready to build your website or app at low cost.
           </h2>
           <p class="mt-4 text-base sm:text-lg text-brand-slate">
@@ -305,33 +348,54 @@
           </p>
         </div>
 
-        <!-- Responsive Pill Tab Switcher (2x2 balanced on 360px mobile, single centered row on sm+) -->
+        <!-- Icon-Guided Segmented Tab Control -->
         <div role="tablist" aria-label="inya apps services"
-          class="reveal mt-8 sm:mt-10 grid grid-cols-2 sm:flex items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full bg-white border border-slate-200 w-full max-w-md sm:max-w-fit sm:w-auto mx-auto shadow-sm">
+          class="reveal mt-8 sm:mt-10 grid grid-cols-2 sm:flex items-center justify-center gap-1.5 sm:gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white border border-slate-200/90 w-full max-w-lg sm:max-w-fit sm:w-auto mx-auto shadow-[0_2px_10px_rgba(6,23,43,0.05)]">
           <button type="button" role="tab" id="tab-websites" aria-selected="true" aria-controls="panel-websites"
             data-service-tab="websites"
-            class="service-tab px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-navy whitespace-nowrap">
-            Websites
+            class="service-tab inline-flex items-center justify-center gap-2 px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Websites</span>
           </button>
           <button type="button" role="tab" id="tab-apps" aria-selected="false" aria-controls="panel-apps" tabindex="-1"
             data-service-tab="apps"
-            class="service-tab px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-navy whitespace-nowrap">
-            Android Apps
+            class="service-tab inline-flex items-center justify-center gap-2 px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>Android Apps</span>
           </button>
           <button type="button" role="tab" id="tab-marketing" aria-selected="false" aria-controls="panel-marketing"
             tabindex="-1" data-service-tab="marketing"
-            class="service-tab px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-navy whitespace-nowrap">
-            Digital Marketing
+            class="service-tab inline-flex items-center justify-center gap-2 px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Digital Marketing</span>
           </button>
           <button type="button" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support"
             tabindex="-1" data-service-tab="support"
-            class="service-tab px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate hover:text-brand-navy whitespace-nowrap">
-            Launch &amp; Care
+            class="service-tab inline-flex items-center justify-center gap-2 px-3 sm:px-5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold text-brand-slate whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Launch &amp; Care</span>
           </button>
         </div>
 
         <!-- Tab Panels Container -->
-        <div class="reveal mt-8 sm:mt-10 rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div
+          class="reveal mt-8 sm:mt-10 rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-10 lg:p-12 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.07)]">
           <!-- Panel 1: Websites -->
           <div id="panel-websites" role="tabpanel" aria-labelledby="tab-websites" data-service-panel="websites"
             class="service-panel grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -364,13 +428,13 @@
                   Low-cost static hosting &amp; custom domain setup
                 </li>
               </ul>
-              <div class="mt-8 flex flex-wrap gap-3">
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a href="./contact/"
-                  class="inline-flex items-center justify-center px-6 min-h-[46px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-colors">
                   Request a Website
                 </a>
                 <a href="./services/#websites"
-                  class="inline-flex items-center justify-center px-5 min-h-[46px] rounded-full text-sm font-semibold text-brand-navy hover:bg-slate-50 transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-sm font-semibold text-brand-navy transition-colors">
                   Full details &rarr;
                 </a>
               </div>
@@ -439,13 +503,13 @@
                   Crash diagnostics, analytics &amp; affordable iteration
                 </li>
               </ul>
-              <div class="mt-8 flex flex-wrap gap-3">
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a href="./contact/"
-                  class="inline-flex items-center justify-center px-6 min-h-[46px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-colors">
                   Build an Android App
                 </a>
                 <a href="./services/#mobile-apps"
-                  class="inline-flex items-center justify-center px-5 min-h-[46px] rounded-full text-sm font-semibold text-brand-navy hover:bg-slate-50 transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-sm font-semibold text-brand-navy transition-colors">
                   Full details &rarr;
                 </a>
               </div>
@@ -508,13 +572,13 @@
                   App Store Optimization (ASO) for Google Play listings
                 </li>
               </ul>
-              <div class="mt-8 flex flex-wrap gap-3">
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a href="./contact/"
-                  class="inline-flex items-center justify-center px-6 min-h-[46px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-colors">
                   Grow Your Business
                 </a>
                 <a href="./services/#digital-marketing"
-                  class="inline-flex items-center justify-center px-5 min-h-[46px] rounded-full text-sm font-semibold text-brand-navy hover:bg-slate-50 transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-sm font-semibold text-brand-navy transition-colors">
                   Full details &rarr;
                 </a>
               </div>
@@ -583,13 +647,13 @@
                   Direct support without complicated retainers
                 </li>
               </ul>
-              <div class="mt-8 flex flex-wrap gap-3">
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a href="./contact/"
-                  class="inline-flex items-center justify-center px-6 min-h-[46px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-colors">
                   Talk to Us
                 </a>
                 <a href="./services/#support"
-                  class="inline-flex items-center justify-center px-5 min-h-[46px] rounded-full text-sm font-semibold text-brand-navy hover:bg-slate-50 transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-sm font-semibold text-brand-navy transition-colors">
                   Full details &rarr;
                 </a>
               </div>
@@ -621,37 +685,39 @@
     </section>
 
     <!-- ====================================================================
-         3. FEATURED PRODUCT SPOTLIGHT (Zoho Product Card Rhythm)
+         3. FEATURED PRODUCT SPOTLIGHT (Elevated Split Showcase Card)
          ==================================================================== -->
     <section id="products" aria-labelledby="products-heading" class="scroll-mt-20 bg-white py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 reveal">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">Products</p>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">Products</p>
             <h2 id="products-heading"
-              class="mt-2 text-[28px] sm:text-[36px] font-bold tracking-tight text-brand-navy leading-[1.15]">
+              class="mt-2 text-[28px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-brand-navy leading-[1.12]">
               Built &amp; published by inya apps.
             </h2>
           </div>
           <a href="./kuberly/"
-            class="inline-flex items-center min-h-[44px] text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors">
-            Open Kuberly showcase &rarr;
+            class="group inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors">
+            <span>Open Kuberly showcase</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
           </a>
         </div>
 
         <article
-          class="bento-card reveal mt-8 sm:mt-10 rounded-3xl border border-slate-200 bg-brand-surface p-6 sm:p-10 lg:p-12">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div class="lg:col-span-7">
+          class="bento-card reveal mt-8 sm:mt-10 rounded-3xl border border-slate-200/90 bg-white overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
               <div class="flex items-center gap-4">
                 <img src="./assets/kuberly/icon.webp" alt="Kuberly App Icon" width="56" height="56"
                   class="w-14 h-14 rounded-2xl bg-white border border-slate-200 p-1 shrink-0 shadow-sm" />
                 <div>
                   <span
-                    class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-brand-navy text-xs font-semibold">
+                    class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-brand-navy text-xs font-semibold">
                     Android App &middot; Free
                   </span>
-                  <h3 class="mt-1 text-2xl sm:text-3xl font-bold text-brand-navy">Kuberly &mdash; Expenses Tracker</h3>
+                  <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-navy">Kuberly &mdash;
+                    Expenses Tracker</h3>
                 </div>
               </div>
 
@@ -663,37 +729,39 @@
 
               <div class="mt-6 flex flex-wrap gap-2">
                 <span
-                  class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-brand-navy">Daily
+                  class="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-brand-navy">Daily
                   Expenses</span>
                 <span
-                  class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-brand-navy">Bill
+                  class="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-brand-navy">Bill
                   Scanner</span>
                 <span
-                  class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-brand-navy">Monthly
+                  class="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-brand-navy">Monthly
                   Budgets</span>
                 <span
-                  class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-brand-navy">SIP
+                  class="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-brand-navy">SIP
                   Tracker</span>
                 <span
-                  class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-brand-navy">PDF
+                  class="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-xs font-medium text-brand-navy">PDF
                   Reports</span>
               </div>
 
-              <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+              <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a href="./kuberly/"
-                  class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm sm:text-base font-semibold transition-all hover:shadow-md">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm sm:text-base font-semibold shadow-sm transition-all hover:shadow-md">
                   Explore Kuberly
                 </a>
                 <a href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN" target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-brand-navy text-sm sm:text-base font-semibold transition-colors">
+                  class="inline-flex items-center justify-center w-full sm:w-auto px-6 min-h-[48px] rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-brand-navy text-sm sm:text-base font-semibold transition-colors">
                   Get it on Google Play &rarr;
                 </a>
               </div>
             </div>
 
-            <div class="lg:col-span-5 flex justify-center">
-              <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div
+              class="lg:col-span-5 bg-[#F8FAFC] border-t lg:border-t-0 lg:border-l border-slate-200/80 p-6 sm:p-10 flex items-center justify-center">
+              <div
+                class="w-full max-w-md rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_30px_-10px_rgba(6,23,43,0.08)]">
                 <img src="./assets/kuberly/banner.webp" alt="Kuberly Build Better Money Habits" width="526" height="296"
                   class="w-full h-auto rounded-xl object-contain" />
               </div>
@@ -704,16 +772,16 @@
     </section>
 
     <!-- ====================================================================
-         4. ABOUT inya apps (Minimal Editorial + 3 Symmetrical Value Cards)
+         4. ABOUT inya apps (Editorial Split + Precision Value Cards)
          ==================================================================== -->
     <section id="about" aria-labelledby="about-heading"
-      class="scroll-mt-20 bg-brand-surface border-t border-slate-200/80 py-16 sm:py-24">
+      class="scroll-mt-20 bg-[#F8FAFC] border-t border-slate-200/70 py-16 sm:py-24">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div class="lg:col-span-5 reveal">
-            <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">About inya apps</p>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">About inya apps</p>
             <h2 id="about-heading"
-              class="mt-2 text-[28px] sm:text-[36px] font-bold tracking-tight text-brand-navy leading-[1.15]">
+              class="mt-2.5 text-[28px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-brand-navy leading-[1.12]">
               Clean engineering, honest pricing, zero clutter.
             </h2>
             <p class="mt-4 text-base text-brand-slate leading-relaxed">
@@ -722,30 +790,43 @@
             </p>
             <div class="mt-6">
               <a href="./about/"
-                class="inline-flex items-center min-h-[44px] text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors">
-                More about inya apps &rarr;
+                class="group inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-brand-navy hover:text-brand-blue transition-colors">
+                <span>More about inya apps</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
               </a>
             </div>
           </div>
 
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div class="bento-card reveal rounded-2xl bg-white border border-slate-200 p-6" style="--stagger: 0ms;">
-              <p class="text-sm font-bold text-brand-blue">01</p>
-              <h3 class="mt-3 text-base font-bold text-brand-navy">Low-Cost Builds</h3>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="bento-card group reveal rounded-2xl bg-white border border-slate-200/90 p-6"
+              style="--stagger: 0ms;">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold tracking-wider text-brand-blue">01</p>
+                <span class="w-6 h-1 rounded-full bg-slate-200 group-hover:bg-brand-blue transition-colors"></span>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-brand-navy">Low-Cost Builds</h3>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
                 Straightforward pricing tailored for small businesses and founders.
               </p>
             </div>
-            <div class="bento-card reveal rounded-2xl bg-white border border-slate-200 p-6" style="--stagger: 80ms;">
-              <p class="text-sm font-bold text-brand-blue">02</p>
-              <h3 class="mt-3 text-base font-bold text-brand-navy">Fast &amp; Responsive</h3>
+            <div class="bento-card group reveal rounded-2xl bg-white border border-slate-200/90 p-6"
+              style="--stagger: 80ms;">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold tracking-wider text-brand-blue">02</p>
+                <span class="w-6 h-1 rounded-full bg-slate-200 group-hover:bg-brand-blue transition-colors"></span>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-brand-navy">Fast &amp; Responsive</h3>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
                 Lightweight code that looks sharp on every phone, tablet, and desktop.
               </p>
             </div>
-            <div class="bento-card reveal rounded-2xl bg-white border border-slate-200 p-6" style="--stagger: 160ms;">
-              <p class="text-sm font-bold text-brand-blue">03</p>
-              <h3 class="mt-3 text-base font-bold text-brand-navy">Privacy First</h3>
+            <div class="bento-card group reveal rounded-2xl bg-white border border-slate-200/90 p-6"
+              style="--stagger: 160ms;">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold tracking-wider text-brand-blue">03</p>
+                <span class="w-6 h-1 rounded-full bg-slate-200 group-hover:bg-brand-blue transition-colors"></span>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-brand-navy">Privacy First</h3>
               <p class="mt-2 text-sm text-brand-slate leading-relaxed">
                 Clear data practices and minimal permissions built into every release.
               </p>
@@ -756,24 +837,25 @@
     </section>
 
     <!-- ====================================================================
-         5. CONTACT US CTA BANNER (Rounded Floating Navy Card)
+         5. CONTACT US CTA BANNER (Architectural Dark Navy Card)
          ==================================================================== -->
     <section aria-labelledby="cta-heading" class="bg-white py-16 sm:py-20">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal rounded-3xl bg-brand-navy text-white px-6 py-12 sm:px-14 sm:py-16 text-center">
-          <h2 id="cta-heading" class="text-[28px] sm:text-[36px] font-bold tracking-tight leading-[1.15]">
+        <div
+          class="cta-surface reveal rounded-3xl text-white px-6 py-12 sm:px-14 sm:py-16 text-center shadow-[0_20px_50px_-16px_rgba(6,23,43,0.35)]">
+          <h2 id="cta-heading" class="text-[28px] sm:text-[38px] font-extrabold tracking-[-0.025em] leading-[1.12]">
             Ready to launch your website or app at low cost?
           </h2>
           <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
             Share what you want to build—we will respond with a clear, budget-friendly plan to get you online fast.
           </p>
-          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto">
             <a href="./contact/"
-              class="focus-on-dark inline-flex items-center justify-center px-7 min-h-[48px] rounded-full bg-white text-brand-navy hover:bg-slate-100 text-base font-semibold transition-all w-full sm:w-auto">
+              class="focus-on-dark inline-flex items-center justify-center px-7 min-h-[50px] rounded-full bg-white text-brand-navy hover:bg-slate-100 text-base font-semibold shadow-sm transition-all w-full sm:w-auto">
               Contact Us
             </a>
             <a href="./services/"
-              class="focus-on-dark inline-flex items-center justify-center px-7 min-h-[48px] rounded-full border border-slate-500 text-white hover:bg-white/10 text-base font-semibold transition-colors w-full sm:w-auto">
+              class="focus-on-dark inline-flex items-center justify-center px-7 min-h-[50px] rounded-full border border-slate-500/80 text-white hover:bg-white/10 text-base font-semibold transition-colors w-full sm:w-auto">
               View Services
             </a>
           </div>
@@ -810,6 +892,9 @@
                 &mdash; Kuberly</a></li>
             <li><a href="./services/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a>
+            </li>
+            <li><a href="./blog/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a>
             </li>
             <li><a href="./contact/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track SIP Investments, Bank Balances &amp; Liabilities with Kuberly | inya apps</title>
+  <meta name="description"
+    content="Learn how to track recurring SIP investments, savings and salary bank balances, and current vs. non-current liabilities together in Kuberly on Android." />
+  <link rel="canonical" href="https://inyaapps.github.io/blog/track-sip-investments-and-bank-balances/" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="inya apps" />
+  <meta property="og:title" content="How to Track SIP Investments, Bank Balances &amp; Liabilities in One Place" />
+  <meta property="og:description"
+    content="Organize savings accounts, recurring daily or monthly SIP deductions, and financial liabilities cleanly inside Kuberly on Android." />
+  <meta property="og:url" content="https://inyaapps.github.io/blog/track-sip-investments-and-bank-balances/" />
+  <meta property="og:image" content="https://inyaapps.github.io/assets/kuberly/screen-5.webp" />
+  <meta property="article:published_time" content="2026-12-26" />
+  <meta property="article:modified_time" content="2026-12-26" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              navy: '#06172B',
+              hover: '#132E4F',
+              slate: '#535970',
+              blue: '#1A73E8',
+              tint: '#F1F5F9',
+              surface: '#F8F9FA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../../css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to Track SIP Investments, Bank Balances & Liabilities in One Place",
+        "description": "Organize savings accounts, automated SIP schedules, and current vs. non-current liabilities inside Kuberly on Android.",
+        "image": "https://inyaapps.github.io/assets/kuberly/screen-5.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": {
+          "@type": "Organization",
+          "name": "inya apps",
+          "url": "https://inyaapps.github.io/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "inya apps",
+          "url": "https://inyaapps.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://inyaapps.github.io/brand_logo.svg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://inyaapps.github.io/blog/track-sip-investments-and-bank-balances/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Kuberly - Expenses Tracker",
+          "operatingSystem": "Android",
+          "applicationCategory": "FinanceApplication",
+          "url": "https://inyaapps.github.io/kuberly/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I track recurring SIP investments alongside my bank balance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Kuberly, open the SIP tab and create schedules for daily or monthly recurring investments such as mutual funds, recurring deposits, LIC policies, or gold savings, linking each schedule directly to its bank account with an easy active toggle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Current and Non-Current Liabilities in Kuberly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current liabilities track short-term bills and near-term dues you expect to settle soon, while non-current liabilities organize long-term EMIs and multi-year financial obligations separately on your Kuberly dashboard."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://inyaapps.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://inyaapps.github.io/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Track SIP Investments & Bank Balances", "item": "https://inyaapps.github.io/blog/track-sip-investments-and-bank-balances/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-white text-[#111827] font-sans antialiased">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header sticky top-0 z-40 bg-white/90 border-b border-slate-200/75">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <a href="../../" class="inline-flex items-center min-h-[44px] py-2 shrink-0" aria-label="inya apps Home">
+          <img src="../../brand_logo.svg" alt="inya apps" width="91" height="44" class="h-8 sm:h-9 w-auto" />
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+          <a href="../../about/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">About inya apps</a>
+          <a href="../../kuberly/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">Products</a>
+          <a href="../../services/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">Services</a>
+          <a href="../" aria-current="page"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-semibold text-brand-navy bg-slate-100/90 rounded-full transition-colors">Blog</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="../../contact/"
+            class="group hidden sm:inline-flex items-center justify-center gap-1.5 px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-all hover:shadow-md">
+            <span>Contact Us</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+          </a>
+          <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+            aria-label="Open navigation menu"
+            class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-200 text-brand-navy hover:bg-slate-50 transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg id="menu-icon-close" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation"
+      class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5">
+      <div class="flex flex-col space-y-1">
+        <a href="../../about/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">About inya apps</a>
+        <a href="../../kuberly/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Products</a>
+        <a href="../../services/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Services</a>
+        <a href="../" aria-current="page" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-semibold text-brand-navy bg-slate-100">Blog</a>
+        <div class="pt-3">
+          <a href="../../contact/" class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-canvas border-b border-slate-200/70 py-12 sm:py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-brand-slate">
+            <li><a href="../../" class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="../" class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="font-medium text-brand-navy">SIP &amp; Bank Balances</li>
+          </ol>
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-100 text-amber-800">SIP &amp; Banking</span>
+          <span class="text-brand-slate">Published Dec 26, 2026 &middot; 5 min read &middot; By inya apps</span>
+        </div>
+
+        <h1 class="mt-4 text-[30px] sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] text-brand-navy leading-[1.12]">
+          How to Track SIP Investments, Bank Balances &amp; Liabilities in One Place
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-brand-slate leading-relaxed">
+          When savings accounts, recurring SIP deductions, and EMIs live in separate apps, it is hard to see your true
+          financial position. Discover how <a href="../../kuberly/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly</a>
+          brings all three together calmly.
+        </p>
+      </div>
+    </section>
+
+    <article class="bg-[#F8FAFC] py-12 sm:py-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.06)] space-y-8 text-base leading-relaxed text-[#111827]">
+          <figure class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 text-center">
+            <img src="../../assets/kuberly/screen-5.webp" alt="Kuberly Automated SIP Investments tracking screen on Android"
+              width="280" height="560" class="mx-auto h-72 w-auto rounded-xl shadow-sm object-contain" />
+            <figcaption class="mt-3 text-xs text-brand-slate">
+              Kuberly tracks recurring daily and monthly SIP schedules tied to each specific bank account.
+            </figcaption>
+          </figure>
+
+          <section class="space-y-3">
+            <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">
+              How can I track recurring SIP investments alongside my bank balance?
+            </h2>
+            <p class="text-brand-slate">
+              Open the <strong>SIP</strong> tab in
+              <a href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN" target="_blank"
+                rel="noopener noreferrer" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly on Android</a>
+              and tap <strong>+ Add SIP</strong> to set up each recurring investment—such as monthly mutual fund SIPs,
+              recurring deposits, LIC premiums, or daily gold savings—linked to its exact bank account so deductions
+              stay predictable and visible from your Overview screen.
+            </p>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">
+              Three pillars of complete money clarity in Kuberly
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-blue">01 &middot; Accounts</p>
+                <h3 class="mt-2 text-base font-bold text-brand-navy">Unified Bank Balances</h3>
+                <p class="mt-1.5 text-sm text-brand-slate">
+                  Monitor savings accounts, salary accounts, and cash in hand together without opening multiple banking
+                  apps every morning.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">02 &middot; Investments</p>
+                <h3 class="mt-2 text-base font-bold text-brand-navy">Automated SIP Schedules</h3>
+                <p class="mt-1.5 text-sm text-brand-slate">
+                  Configure daily or monthly deduction days, see active schedules at a glance, and pause or resume any
+                  SIP with a single toggle.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-800">03 &middot; Obligations</p>
+                <h3 class="mt-2 text-base font-bold text-brand-navy">Organized Liabilities</h3>
+                <p class="mt-1.5 text-sm text-brand-slate">
+                  Keep short-term Current Liabilities separate from long-term Non-Current Liabilities so upcoming dues
+                  never surprise your monthly budget.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">
+              What is the difference between Current and Non-Current Liabilities in Kuberly?
+            </h2>
+            <p class="text-brand-slate">
+              <strong>Current Liabilities</strong> represent short-term bills, credit card dues, or near-term payments
+              due soon, whereas <strong>Non-Current Liabilities</strong> represent long-term EMIs and multi-year
+              obligations. Splitting them cleanly in Kuberly helps you prioritize immediate cash flow while keeping
+              long-term debt organized alongside your
+              <a href="../monthly-budget-guide-for-beginners/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">monthly category budgets</a>
+              and <a href="../scan-bills-and-export-pdf-expense-reports/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">PDF financial reports</a>.
+            </p>
+          </section>
+
+          <section class="pt-6 border-t border-slate-200 space-y-4">
+            <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">Frequently Asked Questions</h2>
+            <div>
+              <h3 class="text-base font-bold text-brand-navy">Can Kuberly track both daily and monthly SIP schedules?</h3>
+              <p class="mt-1.5 text-sm sm:text-base text-brand-slate">
+                Yes. Kuberly supports both monthly schedules (such as Day 3 or Day 7 deductions) and daily schedules
+                (such as daily digital gold savings) tied to your selected bank account.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-brand-navy">Does Kuberly require linking my bank login credentials?</h3>
+              <p class="mt-1.5 text-sm sm:text-base text-brand-slate">
+                No. Kuberly never asks for bank passwords or third-party account credentials—read our
+                <a href="../privacy-first-expense-tracker-android/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">privacy-first architecture guide</a>
+                for full Google Play Data Safety details.
+              </p>
+            </div>
+          </section>
+
+          <div class="cta-surface rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-300">All Accounts in One View</p>
+              <p class="mt-1 text-xl font-extrabold">Organize your SIPs &amp; bank balances in Kuberly</p>
+              <p class="mt-1 text-sm text-slate-300">Download free on Google Play from inya apps.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full sm:w-auto">
+              <a href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN" target="_blank"
+                rel="noopener noreferrer"
+                class="focus-on-dark inline-flex items-center justify-center w-full sm:w-auto px-5 min-h-[48px] rounded-full bg-white text-brand-navy hover:bg-slate-100 text-sm font-semibold transition-colors">
+                Google Play &rarr;
+              </a>
+              <a href="../../kuberly/"
+                class="focus-on-dark inline-flex items-center justify-center w-full sm:w-auto px-5 min-h-[48px] rounded-full border border-slate-500 text-white hover:bg-white/10 text-sm font-semibold transition-colors">
+                Kuberly Tour
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <section aria-labelledby="related-heading" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 id="related-heading" class="text-xl font-extrabold text-brand-navy">Related Kuberly Guides</h2>
+            <a href="../" class="text-sm font-semibold text-brand-blue hover:underline">All 5 guides &rarr;</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="../monthly-budget-guide-for-beginners/"
+              class="bento-card rounded-2xl border border-slate-200/90 bg-white p-5 block">
+              <p class="text-xs font-bold text-emerald-700">Budgeting</p>
+              <p class="mt-1.5 text-base font-bold text-brand-navy">Monthly Budget Planning for Beginners with Kuberly &rarr;</p>
+            </a>
+            <a href="../privacy-first-expense-tracker-android/"
+              class="bento-card rounded-2xl border border-slate-200/90 bg-white p-5 block">
+              <p class="text-xs font-bold text-brand-navy">Privacy</p>
+              <p class="mt-1.5 text-base font-bold text-brand-navy">Why a Privacy-First Expense Tracker Matters &rarr;</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-200">
+        <div class="md:col-span-2">
+          <a href="../../" class="inline-flex items-center min-h-[44px]" aria-label="inya apps Home">
+            <img src="../../brand_logo.svg" alt="inya apps" width="83" height="40" class="h-8 w-auto" />
+          </a>
+          <p class="mt-3 text-xs font-semibold tracking-wide text-brand-navy uppercase">Innovation. Never. Yields. Anything.</p>
+          <p class="mt-2 text-sm text-brand-slate max-w-md leading-relaxed">
+            inya apps develops and publishes Android applications like Kuberly and builds professional websites and mobile apps at low cost.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Navigation</h2>
+          <ul class="mt-3 space-y-1">
+            <li><a href="../../about/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About inya apps</a></li>
+            <li><a href="../../kuberly/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Products &mdash; Kuberly</a></li>
+            <li><a href="../../services/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a></li>
+            <li><a href="../" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a></li>
+            <li><a href="../../contact/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Legal</h2>
+          <ul class="mt-3 space-y-1">
+            <li><a href="../../privacy.html" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Privacy Policy</a></li>
+            <li><a href="../../contact/#data-deletion" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Data Deletion Requests</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-slate">
+        <p>&copy; 2026 inya apps. All rights reserved.</p>
+        <a href="../../privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js" defer></script>
+</body>
+
+</html>

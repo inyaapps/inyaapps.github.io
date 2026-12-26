@@ -28,7 +28,9 @@
               navy: '#06172B',
               hover: '#132E4F',
               slate: '#535970',
-              tint: '#F1F5F9'
+              blue: '#1A73E8',
+              tint: '#F1F5F9',
+              surface: '#F8F9FA'
             }
           }
         }
@@ -43,7 +45,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Header (Unified Across All Pages) -->
-  <header class="site-header sticky top-0 z-40 bg-white/95 border-b border-slate-100">
+  <header class="site-header sticky top-0 z-40 bg-white/90 border-b border-slate-200/75">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-[72px]">
         <a href="/" class="inline-flex items-center min-h-[44px] py-2 shrink-0" aria-label="inya apps Home">
@@ -52,23 +54,28 @@
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
           <a href="/about/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             About inya apps
           </a>
           <a href="/kuberly/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Products
           </a>
           <a href="/services/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-50 rounded-full transition-colors">
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
             Services
+          </a>
+          <a href="/blog/"
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">
+            Blog
           </a>
         </nav>
 
         <div class="flex items-center gap-2">
           <a href="/contact/"
-            class="hidden sm:inline-flex items-center justify-center px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold transition-all hover:shadow-md">
-            Contact Us
+            class="group hidden sm:inline-flex items-center justify-center gap-1.5 px-5 min-h-[44px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-sm font-semibold shadow-sm transition-all hover:shadow-md">
+            <span>Contact Us</span>
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
           </a>
           <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
             aria-label="Open navigation menu"
@@ -104,6 +111,10 @@
           class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
           Services
         </a>
+        <a href="/blog/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">
+          Blog
+        </a>
         <div class="pt-3">
           <a href="/contact/"
             class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">
@@ -114,18 +125,25 @@
     </nav>
   </header>
 
-  <main id="main-content" class="flex-1 flex items-center justify-center px-4 sm:px-6 py-20">
-    <div class="reveal max-w-lg text-center">
-      <p class="text-xs font-semibold uppercase tracking-widest text-brand-slate">Error 404</p>
-      <h1 class="mt-3 text-[32px] sm:text-4xl font-bold tracking-tight text-brand-navy">
+  <main id="main-content" class="hero-canvas flex-1 flex items-center justify-center px-4 sm:px-6 py-20">
+    <div class="reveal max-w-lg w-full text-center rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 shadow-[0_12px_36px_-12px_rgba(6,23,43,0.08)]">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center mx-auto mb-5" aria-hidden="true">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">Error 404</p>
+      <h1 class="mt-3 text-[32px] sm:text-4xl font-extrabold tracking-[-0.03em] text-brand-navy">
         Page not found
       </h1>
       <p class="mt-4 text-base text-brand-slate leading-relaxed">
         The page you requested does not exist or may have moved. Use the links below to return to inya apps.
       </p>
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
         <a href="/"
-          class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors w-full sm:w-auto">
+          class="inline-flex items-center justify-center px-6 min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold shadow-sm transition-all hover:shadow-md w-full sm:w-auto">
           Go to Home
         </a>
         <a href="/contact/"
