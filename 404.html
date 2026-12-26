@@ -15,28 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              navy: '#06172B',
-              hover: '#132E4F',
-              slate: '#535970',
-              blue: '#1A73E8',
-              tint: '#F1F5F9',
-              surface: '#F8F9FA'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Pre-built static Tailwind CSS (no runtime JS compiler) -->
+  <link rel="stylesheet" href="/css/tailwind.css" />
 
   <link rel="stylesheet" href="/css/style.css" />
 </head>
@@ -126,9 +106,13 @@
   </header>
 
   <main id="main-content" class="hero-canvas flex-1 flex items-center justify-center px-4 sm:px-6 py-20">
-    <div class="reveal max-w-lg w-full text-center rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 shadow-[0_12px_36px_-12px_rgba(6,23,43,0.08)]">
-      <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center mx-auto mb-5" aria-hidden="true">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <div
+      class="reveal max-w-lg w-full text-center rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-12 shadow-[0_12px_36px_-12px_rgba(6,23,43,0.08)]">
+      <div
+        class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center mx-auto mb-5"
+        aria-hidden="true">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -158,7 +142,20 @@
     <div
       class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-slate">
       <p>&copy; 2026 inya apps. All rights reserved.</p>
-      <a href="/privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+      <div class="flex items-center gap-5">
+        <a href="https://www.instagram.com/inya_apps/" target="_blank" rel="noopener noreferrer"
+          aria-label="Follow inya apps on Instagram (@inyaapps)"
+          class="inline-flex items-center gap-1.5 min-h-[44px] hover:text-brand-navy transition-colors">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@inyaapps</span>
+        </a>
+        <a href="/privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+      </div>
     </div>
   </footer>
 

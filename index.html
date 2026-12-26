@@ -19,7 +19,11 @@
   <meta property="og:description"
     content="Clean, reliable websites and Android mobile apps built at affordable pricing, alongside our published Google Play app Kuberly." />
   <meta property="og:url" content="https://inyaapps.github.io/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://inyaapps.github.io/assets/og-inyaapps.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://inyaapps.github.io/assets/og-inyaapps.png" />
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
@@ -28,29 +32,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS with Brand Tokens -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              navy: '#06172B',
-              hover: '#132E4F',
-              slate: '#535970',
-              blue: '#1A73E8',
-              tint: '#F1F5F9',
-              surface: '#F8F9FA'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Pre-built static Tailwind CSS (no runtime JS compiler) -->
+  <link rel="stylesheet" href="./css/tailwind.css" />
 
   <link rel="stylesheet" href="./css/style.css" />
 
@@ -66,6 +49,9 @@
         "url": "https://inyaapps.github.io/",
         "logo": "https://inyaapps.github.io/brand_logo.svg",
         "slogan": "Innovation. Never. Yields. Anything.",
+        "sameAs": [
+          "https://www.instagram.com/inya_apps/"
+        ],
         "description": "inya apps builds and publishes Android applications like Kuberly and creates modern websites and mobile apps for businesses at low cost."
       },
       {
@@ -214,7 +200,8 @@
         </p>
 
         <!-- Clean Pill Actions -->
-        <div class="hero-stagger mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto"
+        <div
+          class="hero-stagger mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 max-w-sm sm:max-w-none mx-auto"
           style="--delay: 150ms;">
           <a href="./contact/"
             class="group inline-flex items-center justify-center gap-2 px-7 min-h-[50px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold shadow-sm transition-all hover:shadow-lg w-full sm:w-auto">
@@ -886,8 +873,8 @@
           <h2 class="text-xs font-semibold text-brand-navy uppercase tracking-wider">Explore</h2>
           <ul class="mt-3 space-y-1">
             <li><a href="./about/"
-                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About Inya
-                Apps</a></li>
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About inya
+                apps</a></li>
             <li><a href="./kuberly/"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Products
                 &mdash; Kuberly</a></li>
@@ -912,13 +899,38 @@
             <li><a href="./contact/#data-deletion"
                 class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Data
                 Deletion Requests</a></li>
+            <li><a href="https://www.instagram.com/inya_apps/" target="_blank" rel="noopener noreferrer"
+                aria-label="Follow inya apps on Instagram (@inyaapps)"
+                class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram (@inyaapps)</span>
+              </a></li>
           </ul>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-slate">
         <p>&copy; 2026 inya apps. All rights reserved.</p>
-        <a href="./privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+        <div class="flex items-center gap-5">
+          <a href="https://www.instagram.com/inya_apps/" target="_blank" rel="noopener noreferrer"
+            aria-label="Follow inya apps on Instagram (@inyaapps)"
+            class="inline-flex items-center gap-1.5 min-h-[44px] hover:text-brand-navy transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@inyaapps</span>
+          </a>
+          <a href="./privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy
+            Policy</a>
+        </div>
       </div>
     </div>
   </footer>

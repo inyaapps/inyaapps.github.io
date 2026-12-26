@@ -26,28 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              navy: '#06172B',
-              hover: '#132E4F',
-              slate: '#535970',
-              blue: '#1A73E8',
-              tint: '#F1F5F9',
-              surface: '#F8F9FA'
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Pre-built static Tailwind CSS (no runtime JS compiler) -->
+  <link rel="stylesheet" href="../../css/tailwind.css" />
   <link rel="stylesheet" href="../../css/style.css" />
 
   <script type="application/ld+json">
@@ -133,7 +113,8 @@
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
           <a href="../../about/"
-            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">About inya apps</a>
+            class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">About
+            inya apps</a>
           <a href="../../kuberly/"
             class="inline-flex items-center px-4 min-h-[44px] text-sm font-medium text-brand-slate hover:text-brand-navy hover:bg-slate-100/80 rounded-full transition-colors">Products</a>
           <a href="../../services/"
@@ -170,12 +151,19 @@
     <nav id="mobile-menu" aria-label="Mobile navigation"
       class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-5">
       <div class="flex flex-col space-y-1">
-        <a href="../../about/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">About inya apps</a>
-        <a href="../../kuberly/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Products</a>
-        <a href="../../services/" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Services</a>
-        <a href="../" aria-current="page" class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-semibold text-brand-navy bg-slate-100">Blog</a>
+        <a href="../../about/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">About
+          inya apps</a>
+        <a href="../../kuberly/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Products</a>
+        <a href="../../services/"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-medium text-brand-navy hover:bg-slate-50">Services</a>
+        <a href="../" aria-current="page"
+          class="flex items-center px-4 min-h-[44px] rounded-xl text-base font-semibold text-brand-navy bg-slate-100">Blog</a>
         <div class="pt-3">
-          <a href="../../contact/" class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">Contact Us</a>
+          <a href="../../contact/"
+            class="flex items-center justify-center w-full min-h-[48px] rounded-full bg-brand-navy hover:bg-brand-hover text-white text-base font-semibold transition-colors">Contact
+            Us</a>
         </div>
       </div>
     </nav>
@@ -186,26 +174,31 @@
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" class="mb-4">
           <ol class="flex flex-wrap items-center gap-2 text-sm text-brand-slate">
-            <li><a href="../../" class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Home</a></li>
+            <li><a href="../../"
+                class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="../" class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Blog</a></li>
+            <li><a href="../"
+                class="inline-flex items-center min-h-[44px] hover:text-brand-navy hover:underline">Blog</a></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" class="font-medium text-brand-navy">SIP &amp; Bank Balances</li>
           </ol>
         </nav>
 
         <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-          <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-100 text-amber-800">SIP &amp; Banking</span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-100 text-amber-800">SIP &amp;
+            Banking</span>
           <span class="text-brand-slate">Published Dec 26, 2026 &middot; 5 min read &middot; By inya apps</span>
         </div>
 
-        <h1 class="mt-4 text-[30px] sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] text-brand-navy leading-[1.12]">
+        <h1
+          class="mt-4 text-[30px] sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.03em] text-brand-navy leading-[1.12]">
           How to Track SIP Investments, Bank Balances &amp; Liabilities in One Place
         </h1>
 
         <p class="mt-4 text-base sm:text-lg text-brand-slate leading-relaxed">
           When savings accounts, recurring SIP deductions, and EMIs live in separate apps, it is hard to see your true
-          financial position. Discover how <a href="../../kuberly/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly</a>
+          financial position. Discover how <a href="../../kuberly/"
+            class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly</a>
           brings all three together calmly.
         </p>
       </div>
@@ -213,10 +206,12 @@
 
     <article class="bg-[#F8FAFC] py-12 sm:py-16">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.06)] space-y-8 text-base leading-relaxed text-[#111827]">
+        <div
+          class="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 lg:p-12 shadow-[0_8px_30px_-10px_rgba(6,23,43,0.06)] space-y-8 text-base leading-relaxed text-[#111827]">
           <figure class="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-5 text-center">
-            <img src="../../assets/kuberly/screen-5.webp" alt="Kuberly Automated SIP Investments tracking screen on Android"
-              width="280" height="560" class="mx-auto h-72 w-auto rounded-xl shadow-sm object-contain" />
+            <img src="../../assets/kuberly/screen-5.webp"
+              alt="Kuberly Automated SIP Investments tracking screen on Android" width="280" height="560"
+              class="mx-auto h-72 w-auto rounded-xl shadow-sm object-contain" />
             <figcaption class="mt-3 text-xs text-brand-slate">
               Kuberly tracks recurring daily and monthly SIP schedules tied to each specific bank account.
             </figcaption>
@@ -229,7 +224,9 @@
             <p class="text-brand-slate">
               Open the <strong>SIP</strong> tab in
               <a href="https://play.google.com/store/apps/details?id=com.inyaapps.kuberly&hl=en_IN" target="_blank"
-                rel="noopener noreferrer" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly on Android</a>
+                rel="noopener noreferrer"
+                class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">Kuberly on
+                Android</a>
               and tap <strong>+ Add SIP</strong> to set up each recurring investment—such as monthly mutual fund SIPs,
               recurring deposits, LIC premiums, or daily gold savings—linked to its exact bank account so deductions
               stay predictable and visible from your Overview screen.
@@ -277,31 +274,40 @@
               due soon, whereas <strong>Non-Current Liabilities</strong> represent long-term EMIs and multi-year
               obligations. Splitting them cleanly in Kuberly helps you prioritize immediate cash flow while keeping
               long-term debt organized alongside your
-              <a href="../monthly-budget-guide-for-beginners/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">monthly category budgets</a>
-              and <a href="../scan-bills-and-export-pdf-expense-reports/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">PDF financial reports</a>.
+              <a href="../monthly-budget-guide-for-beginners/"
+                class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">monthly
+                category budgets</a>
+              and <a href="../scan-bills-and-export-pdf-expense-reports/"
+                class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">PDF financial
+                reports</a>.
             </p>
           </section>
 
           <section class="pt-6 border-t border-slate-200 space-y-4">
             <h2 class="text-2xl font-extrabold tracking-tight text-brand-navy">Frequently Asked Questions</h2>
             <div>
-              <h3 class="text-base font-bold text-brand-navy">Can Kuberly track both daily and monthly SIP schedules?</h3>
+              <h3 class="text-base font-bold text-brand-navy">Can Kuberly track both daily and monthly SIP schedules?
+              </h3>
               <p class="mt-1.5 text-sm sm:text-base text-brand-slate">
                 Yes. Kuberly supports both monthly schedules (such as Day 3 or Day 7 deductions) and daily schedules
                 (such as daily digital gold savings) tied to your selected bank account.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-brand-navy">Does Kuberly require linking my bank login credentials?</h3>
+              <h3 class="text-base font-bold text-brand-navy">Does Kuberly require linking my bank login credentials?
+              </h3>
               <p class="mt-1.5 text-sm sm:text-base text-brand-slate">
                 No. Kuberly never asks for bank passwords or third-party account credentials—read our
-                <a href="../privacy-first-expense-tracker-android/" class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">privacy-first architecture guide</a>
+                <a href="../privacy-first-expense-tracker-android/"
+                  class="font-semibold text-brand-navy hover:text-brand-blue underline underline-offset-4">privacy-first
+                  architecture guide</a>
                 for full Google Play Data Safety details.
               </p>
             </div>
           </section>
 
-          <div class="cta-surface rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div
+            class="cta-surface rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-slate-300">All Accounts in One View</p>
               <p class="mt-1 text-xl font-extrabold">Organize your SIPs &amp; bank balances in Kuberly</p>
@@ -330,12 +336,14 @@
             <a href="../monthly-budget-guide-for-beginners/"
               class="bento-card rounded-2xl border border-slate-200/90 bg-white p-5 block">
               <p class="text-xs font-bold text-emerald-700">Budgeting</p>
-              <p class="mt-1.5 text-base font-bold text-brand-navy">Monthly Budget Planning for Beginners with Kuberly &rarr;</p>
+              <p class="mt-1.5 text-base font-bold text-brand-navy">Monthly Budget Planning for Beginners with Kuberly
+                &rarr;</p>
             </a>
             <a href="../privacy-first-expense-tracker-android/"
               class="bento-card rounded-2xl border border-slate-200/90 bg-white p-5 block">
               <p class="text-xs font-bold text-brand-navy">Privacy</p>
-              <p class="mt-1.5 text-base font-bold text-brand-navy">Why a Privacy-First Expense Tracker Matters &rarr;</p>
+              <p class="mt-1.5 text-base font-bold text-brand-navy">Why a Privacy-First Expense Tracker Matters &rarr;
+              </p>
             </a>
           </div>
         </section>
@@ -350,32 +358,62 @@
           <a href="../../" class="inline-flex items-center min-h-[44px]" aria-label="inya apps Home">
             <img src="../../brand_logo.svg" alt="inya apps" width="83" height="40" class="h-8 w-auto" />
           </a>
-          <p class="mt-3 text-xs font-semibold tracking-wide text-brand-navy uppercase">Innovation. Never. Yields. Anything.</p>
+          <p class="mt-3 text-xs font-semibold tracking-wide text-brand-navy uppercase">Innovation. Never. Yields.
+            Anything.</p>
           <p class="mt-2 text-sm text-brand-slate max-w-md leading-relaxed">
-            inya apps develops and publishes Android applications like Kuberly and builds professional websites and mobile apps at low cost.
+            inya apps develops and publishes Android applications like Kuberly and builds professional websites and
+            mobile apps at low cost.
           </p>
         </div>
         <div>
           <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Navigation</h2>
           <ul class="mt-3 space-y-1">
-            <li><a href="../../about/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About inya apps</a></li>
-            <li><a href="../../kuberly/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Products &mdash; Kuberly</a></li>
-            <li><a href="../../services/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a></li>
-            <li><a href="../" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a></li>
-            <li><a href="../../contact/" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact Us</a></li>
+            <li><a href="../../about/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">About inya
+                apps</a></li>
+            <li><a href="../../kuberly/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Products
+                &mdash; Kuberly</a></li>
+            <li><a href="../../services/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Services</a>
+            </li>
+            <li><a href="../"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Blog</a>
+            </li>
+            <li><a href="../../contact/"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Contact
+                Us</a></li>
           </ul>
         </div>
         <div>
           <h2 class="text-sm font-semibold text-brand-navy uppercase tracking-wider">Legal</h2>
           <ul class="mt-3 space-y-1">
-            <li><a href="../../privacy.html" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Privacy Policy</a></li>
-            <li><a href="../../contact/#data-deletion" class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Data Deletion Requests</a></li>
+            <li><a href="../../privacy.html"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Privacy
+                Policy</a></li>
+            <li><a href="../../contact/#data-deletion"
+                class="inline-flex items-center min-h-[44px] text-sm text-brand-slate hover:text-brand-navy">Data
+                Deletion Requests</a></li>
           </ul>
         </div>
       </div>
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-slate">
         <p>&copy; 2026 inya apps. All rights reserved.</p>
-        <a href="../../privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy Policy</a>
+        <div class="flex items-center gap-5">
+          <a href="https://www.instagram.com/inya_apps/" target="_blank" rel="noopener noreferrer"
+            aria-label="Follow inya apps on Instagram (@inyaapps)"
+            class="inline-flex items-center gap-1.5 min-h-[44px] hover:text-brand-navy transition-colors">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@inyaapps</span>
+          </a>
+          <a href="../../privacy.html" class="inline-flex items-center min-h-[44px] hover:text-brand-navy">Privacy
+            Policy</a>
+        </div>
       </div>
     </div>
   </footer>
