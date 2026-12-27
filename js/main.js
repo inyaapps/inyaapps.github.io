@@ -323,24 +323,34 @@
     });
   }
 
-  /* 8. Smart Kuberly App Install Banner & Android Deep Links (Open App -> Play Store Fallback) */
+  /* 8. Smart Kuberly App Install Banner & Android Deep Links (Open App -> Play Store Fallback + Play Referrer UTM) */
   const KUBERLY_PKG = 'com.inyaapps.kuberly';
   const KUBERLY_DEEP_PATH = 'inyaapps.github.io/kuberly/';
   const PLAY_HTTPS_BASE = 'https://play.google.com/store/apps/details?id=' + KUBERLY_PKG + '&hl=en_IN';
-  const PLAY_BANNER_HTTPS = PLAY_HTTPS_BASE + '&utm_source=inyaapps_web&utm_medium=install_banner';
   const isAndroid = /Android/i.test(navigator.userAgent || '');
+
+  function buildPlayUrlWithUtm(baseUrl, medium, campaign) {
+    const cleanBase = baseUrl || PLAY_HTTPS_BASE;
+    if (cleanBase.indexOf('referrer=') !== -1) {
+      return cleanBase;
+    }
+    const utmParams =
+      'utm_source=inyaapps_web&utm_medium=' +
+      encodeURIComponent(medium || 'web_cta') +
+      '&utm_campaign=' +
+      encodeURIComponent(campaign || 'kuberly_download');
+    return cleanBase + (cleanBase.indexOf('?') !== -1 ? '&' : '?') + 'referrer=' + encodeURIComponent(utmParams);
+  }
+
+  const PLAY_BANNER_HTTPS = buildPlayUrlWithUtm(PLAY_HTTPS_BASE, 'install_banner', 'kuberly_install_banner');
 
   /**
    * Builds an Android Chrome Intent URI that:
    * 1. Opens the installed Kuberly app directly (when com.inyaapps.kuberly is installed & handles the deep link)
-   * 2. Automatically falls back to the Google Play Store listing if the app is not installed.
+   * 2. Automatically falls back to the Google Play Store listing (preserving Play Install Referrer UTMs) if not installed.
    */
-  function buildAndroidDeepLink(fallbackUrl, medium) {
-    const fallbackWithUtm =
-      fallbackUrl.indexOf('utm_source=') !== -1
-        ? fallbackUrl
-        : fallbackUrl + (fallbackUrl.indexOf('?') !== -1 ? '&' : '?') +
-        'utm_source=inyaapps_web&utm_medium=' + encodeURIComponent(medium || 'web_cta');
+  function buildAndroidDeepLink(fallbackUrl, medium, campaign) {
+    const fallbackWithUtm = buildPlayUrlWithUtm(fallbackUrl, medium, campaign);
     const encodedFallback = encodeURIComponent(fallbackWithUtm);
     return (
       'intent://' + KUBERLY_DEEP_PATH +
@@ -351,20 +361,22 @@
     );
   }
 
-  // Upgrade all Play Store links on Android devices to open Kuberly directly or fall back to Play Store
-  function bindDeepLink(anchor, medium) {
+  // Upgrade all Play Store links with Play Referrer UTMs (and open-app-first Android deep link)
+  function bindDeepLink(anchor, medium, campaign) {
     if (!anchor) return;
-    const httpsHref = anchor.getAttribute('href') || PLAY_BANNER_HTTPS;
-    const intentUrl = buildAndroidDeepLink(httpsHref, medium);
+    const httpsHref = buildPlayUrlWithUtm(anchor.getAttribute('href') || PLAY_BANNER_HTTPS, medium, campaign);
+    const intentUrl = buildAndroidDeepLink(httpsHref, medium, campaign);
     anchor.setAttribute('data-deep-link', intentUrl);
     if (isAndroid) {
       anchor.setAttribute('href', intentUrl);
       anchor.removeAttribute('target');
+    } else {
+      anchor.setAttribute('href', httpsHref);
     }
   }
 
   document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=' + KUBERLY_PKG + '"]').forEach(function (link) {
-    bindDeepLink(link, 'page_cta');
+    bindDeepLink(link, 'page_cta', 'kuberly_website');
   });
 
   // Render dismissible Smart App Install Banner (skip on /kuberly/ showcase page itself)
@@ -428,7 +440,7 @@
     document.body.classList.add('has-bottom-app-banner');
 
     const installBtn = document.getElementById('kuberly-banner-install-btn');
-    bindDeepLink(installBtn, 'install_banner');
+    bindDeepLink(installBtn, 'install_banner', 'kuberly_install_banner');
 
     const closeBtn = document.getElementById('kuberly-banner-close');
     if (closeBtn) {
