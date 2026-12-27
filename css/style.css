@@ -174,6 +174,45 @@ summary:focus-visible {
   }
 }
 
+@keyframes bannerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile View (< 768px): Pin Kuberly App Install Banner Fixed at Bottom */
+@media (max-width: 767px) {
+  body.has-bottom-app-banner {
+    padding-bottom: 68px;
+  }
+
+  .kuberly-app-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    max-height: none;
+    border-bottom: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 -10px 28px -6px rgba(6, 23, 43, 0.32);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: bannerSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease;
+  }
+
+  .kuberly-app-banner.is-dismissing {
+    max-height: none;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
 @keyframes bannerSheen {
   0%, 72% {
     transform: translateX(-110%);

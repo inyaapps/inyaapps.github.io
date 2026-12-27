@@ -367,7 +367,8 @@
     bindDeepLink(link, 'page_cta');
   });
 
-  // Render dismissible Smart App Install Banner above the sticky header
+  // Render dismissible Smart App Install Banner (skip on /kuberly/ showcase page itself)
+  const isKuberlyPage = !!document.getElementById('main-deck') || /\/kuberly(\/|$)/i.test(window.location.pathname || '');
   const bannerDismissedKey = 'inya_kuberly_banner_dismissed';
   let isDismissed = false;
   try {
@@ -376,7 +377,7 @@
     isDismissed = false;
   }
 
-  if (!isDismissed && siteHeader) {
+  if (!isKuberlyPage && !isDismissed && siteHeader) {
     const mainScript = document.querySelector('script[src*="js/main.js"]');
     const scriptSrc = mainScript ? mainScript.getAttribute('src') : './js/main.js';
     const rootPrefix = scriptSrc.replace(/js\/main\.js.*$/, '');
@@ -424,6 +425,7 @@
       '</div>';
 
     siteHeader.parentNode.insertBefore(banner, siteHeader);
+    document.body.classList.add('has-bottom-app-banner');
 
     const installBtn = document.getElementById('kuberly-banner-install-btn');
     bindDeepLink(installBtn, 'install_banner');
@@ -434,6 +436,7 @@
         try {
           window.sessionStorage.setItem(bannerDismissedKey, '1');
         } catch (e) { }
+        document.body.classList.remove('has-bottom-app-banner');
         if (prefersReducedMotion) {
           banner.hidden = true;
           return;
